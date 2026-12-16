@@ -2,7 +2,7 @@
 
 [日本語](CHANGELOG.ja.md)
 
-## 1.0 (release candidate)
+## 1.0 (2026-12-16)
 
 Version 1.0 is the first formal version and is based on draft 0.3. The required items (M1–M6), the recommended items (R1–R10), the criteria for determining whether a product meets them, and the self-check procedure in Chapter 7 are unchanged. The following changes were made.
 
