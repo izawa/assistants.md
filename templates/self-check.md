@@ -20,7 +20,7 @@ For each recommended requirement the product does not meet, delete the row or wr
 | Recommended requirements the product meets | | |
 | R1 Steps to get the request text and the location in the source code that generates it. If you checked the request text against the entry file's instructions for reading materials by version, the result | | |
 | R9 Feature traced (name, version that introduced it, URL of the evidence). If you chose a feature whose changes are not published yet, the feature name and “To be checked after publication” | | |
-| If R10 does not apply, the reason why (if the product creates or exports records, it is a good idea to list the fields in those records and explain why they cannot contain secrets) | | |
+| If R10 does not apply, the reason why (if the product creates or exports records, it is a good idea to list the fields in those records and explain why they do not contain secrets as part of how the product works, such as the absence of a field or argument that accepts secrets. If a record keeps the values it is given as they are, it is a good idea to add that a secret supplied to the product remains in the record) | | |
 
 ### Checks added after publication
 

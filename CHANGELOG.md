@@ -2,6 +2,16 @@
 
 [日本語](CHANGELOG.ja.md)
 
+## 1.2 (unreleased)
+
+The required items (M1–M6), the recommended items (R1–R10), and the criteria for determining whether a product meets them are unchanged. Based on reports from the author of the products that switched to 1.1 (Kagitaba 0.8.6 and Rawgenzo 0.4.2), the explanations in Chapters 3 and 6 and one row of the self-check table were revised. The following changes were made.
+
+- An inconsistency in the explanation of R10 was corrected. Version 1.1 said that R10 applies if a record may contain secrets, and the same paragraph gave Rawgenzo as an example of not applying R10 on the grounds that no argument accepts secrets. Rawgenzo's record keeps the arguments the AI passes as they are, even though no argument accepts secrets. Version 1.2 applies R10 to data that may contain secrets as part of how the product works. For data that does not contain secrets as part of how the product works and ends up containing one only when it is supplied, because the values are recorded as they are, the author decides whether R10 applies (Chapter 3, self-check table).
+- For checking the request text (R1) against the entry file, Chapter 3 now also recommends checking the case where the product cannot display a value the entry file's instructions call for.
+- Chapter 6 now recommends reviewing other instructions in the entry file that name a tag when the instruction to reread is revised.
+
+Declarations of conformance to 1.0 and 1.1 remain valid. There is no deadline for switching to 1.2. A product that conforms to either can switch to 1.2 without correcting its entry file or materials, apart from the spec version and its URL in the opening of the entry file. To claim conformance to 1.2, follow steps 1–4 for 1.1 below, reading “1.1” as “1.2”.
+
 ## 1.1 (2026-12-16)
 
 The required items (M1–M6), the recommended items (R1–R10), and the criteria for determining whether a product meets them are unchanged. Based on reports from the author of the three products that had declared conformance to 1.0 (HanaLima, Kagitaba, and Rawgenzo), the explanations, the procedure in Chapter 7, the template, and the self-check table were revised. The explanations added outside the tables in Chapters 2 and 3 and the wording of the template are not part of the criteria. The following changes were made.
