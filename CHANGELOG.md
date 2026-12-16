@@ -14,9 +14,10 @@ Version 1.0 is the first formal version and is based on draft 0.3. The required 
 
 Declarations of conformance to draft 0.3 remain valid, including those that refer to URLs from before the move. There is no deadline for switching to 1.0. To claim conformance to 1.0, follow these steps.
 
-1. In the opening of the entry file, change the spec version to “the ASSISTANTS.md spec 1.0” (M1). Update the spec URL to point to 1.0 as well. You do not need to rewrite the entry file to match the template.
+1. In the opening of the entry file, change the spec version to “the ASSISTANTS.md spec 1.0” (M1). If the entry file gives the spec URL, update it to point to 1.0 as well. You do not need to rewrite the entry file to match the template.
 2. Repeat the self-check in Chapter 7 using the new self-check table.
-3. Update the declaration in the README and the self-check record to refer to 1.0, and add the checks after publication. Leave published tags unchanged.
+3. Update the declaration in the README and the self-check record to refer to 1.0, and publish a product version that includes them. Leave published tags unchanged.
+4. Add the checks after publication to the record on the development branch.
 
 ## Draft 0.3 (2026-12-15)
 
