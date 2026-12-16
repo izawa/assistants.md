@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASSISTANTS.md 仕様の紹介</title>
+<meta name="description" content="通読するマニュアルの代わりに、利用者の AI アシスタントが読む入口を 1 つ用意する方式と、その要件を定めた ASSISTANTS.md 仕様の紹介です。">
+<style>
+:root {
+  /* 配置: 左ぞろえの 1 段組み。本文は 40 字幅、図とスクリーンショットだけを広く取る。
+     白と青を基調にする。色は「誰が作るか」の 3 種類（手で書く: 青、機械が作る: 青緑、製品そのもの: 灰青）に割り当てる。 */
+  --bg: #ffffff;
+  --surface: #f5f8fd;
+  --ink: #0f1c2e;
+  --muted: #52607a;
+  --line: #d3ddea;
+  --machine: #0a706c;
+  --hand: #1a56c4;
+  --accent: #1a56c4;
+  --product: #52607a;
+  --stage: #f5f8fd;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0c1524;
+    --surface: #131f33;
+    --ink: #e6edf7;
+    --muted: #9aa9c0;
+    --line: #26354d;
+    --machine: #4fd1c5;
+    --hand: #7fb0ff;
+    --accent: #7fb0ff;
+    --product: #a7b4c8;
+    --stage: #e8eef7;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1524;
+  --surface: #131f33;
+  --ink: #e6edf7;
+  --muted: #9aa9c0;
+  --line: #26354d;
+  --machine: #4fd1c5;
+  --hand: #7fb0ff;
+  --accent: #7fb0ff;
+  --product: #a7b4c8;
+  --stage: #e8eef7;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.85;
+  font-feature-settings: "palt" 0;
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code, pre, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 0.1em 0.35em; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.prose { max-width: 40em; }
+.prose p { margin: 0 0 1em; }
+
+/* 上の帯 */
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.mark { font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; }
+.mark span { font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: 0.85rem; margin-left: 0.6em; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.9rem; }
+
+/* 書き出し */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 40px 0 24px; }
+.hero h1 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); line-height: 1.45; margin: 0 0 12px; text-wrap: balance; letter-spacing: 0.01em; }
+.hero h1 .ph { display: inline-block; }
+.hero .lede { margin: 0 0 20px; max-width: 34em; color: var(--muted); }
+.shot { margin: 0; }
+.shot .stage { background: var(--stage); border: 1px solid var(--line); border-radius: 12px; padding: 6px; overflow: hidden; }
+.shot figcaption, figure figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+
+.points { display: grid; gap: 14px; margin: 0; }
+.point { border-left: 3px solid var(--accent); padding-left: 14px; }
+.point dt { font-weight: 700; }
+.point dd { margin: 0; font-size: 0.94rem; line-height: 1.75; }
+.scope { margin: 8px 0 0; padding: 12px 16px; border-left: 3px solid var(--hand); background: color-mix(in srgb, var(--hand) 8%, var(--surface)); font-size: 0.95rem; max-width: 46em; }
+
+/* 節 */
+section { padding: 56px 0 8px; }
+section > h2 { font-size: 1.4rem; line-height: 1.5; margin: 0 0 6px; text-wrap: balance; }
+section > .lead { color: var(--muted); margin: 0 0 24px; max-width: 42em; }
+h3 { font-size: 1.02rem; margin: 0 0 6px; }
+
+/* 手順 */
+.steps { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 20px; align-items: start; counter-increment: step; }
+.steps > li::before { content: counter(step); font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; }
+.steps p { margin: 0 0 0.6em; }
+.prompt { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ver { background: color-mix(in srgb, var(--machine) 18%, transparent); border-radius: 3px; padding: 0 0.15em; font-weight: 700; }
+.added { border-bottom: 2px solid var(--accent); padding: 0 0.1em; }
+
+/* 例 */
+.examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.qa { display: grid; gap: 10px; align-content: start; }
+.qa .kind { font-size: 0.82rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.qa .ask { background: color-mix(in srgb, var(--hand) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--hand) 35%, var(--line)); border-radius: 10px 10px 10px 2px; padding: 10px 14px; font-size: 0.95rem; }
+.qa .ask b { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+.qa .answer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px 10px 2px 10px; padding: 14px 18px; font-size: 0.92rem; line-height: 1.8; overflow-wrap: anywhere; }
+.qa .answer p { margin: 0 0 0.7em; }
+.qa .answer ol { margin: 0 0 0.7em; padding-left: 1.5em; }
+.qa .answer p:last-child { margin-bottom: 0; }
+.note { font-size: 0.86rem; color: var(--muted); max-width: 52em; margin: 18px 0 0; }
+
+/* たどる */
+.trace { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.trace > li { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 6px 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.trace .what b { display: block; }
+.trace .what span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.trace pre { margin: 0 0 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.trace p { margin: 0; font-size: 0.93rem; }
+mark { background: color-mix(in srgb, var(--machine) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 0.15em; }
+
+/* 表 */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.93rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); line-height: 1.7; }
+th { font-size: 0.82rem; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--ink); }
+td .id { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+
+/* 図 */
+.diagram { margin: 0; }
+.diagram .scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.diagram svg { display: block; width: 100%; min-width: 1000px; height: auto; font-family: var(--font-body); }
+.dg-node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.dg-tag { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.dg-tagbg { fill: var(--surface); }
+.dg-entry { fill: color-mix(in srgb, var(--hand) 7%, var(--surface)); stroke: var(--hand); stroke-width: 2; }
+.dg-row { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
+.dg-t { fill: var(--ink); font-size: 12.5px; }
+.dg-b { font-weight: 700; }
+.dg-name { fill: var(--ink); font-size: 13.5px; font-weight: 700; }
+.dg-file { fill: var(--muted); font-size: 11px; font-family: var(--font-mono); }
+.dg-entryname { fill: var(--ink); font-size: 16px; font-weight: 700; font-family: var(--font-mono); }
+.dg-s { fill: var(--muted); font-size: 11.5px; }
+.dg-w { fill: var(--muted); font-size: 10.5px; }
+.dg-s-m { fill: var(--machine); font-size: 11.5px; font-weight: 700; }
+.dg-line { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+.dg-line-m { stroke: var(--machine); stroke-width: 1.6; fill: none; }
+.dg-rule { stroke: var(--line); stroke-width: 1; }
+.dg-ah { fill: var(--ink); }
+.dg-ah-m { fill: var(--machine); }
+.dg-num { fill: var(--ink); }
+.dg-numt { fill: var(--bg); font-size: 12px; font-weight: 700; font-family: var(--font-mono); }
+.dg-bar-machine, .dg-chip-machine { fill: color-mix(in srgb, var(--machine) 14%, var(--surface)); stroke: var(--machine); }
+.dg-bar-hand, .dg-chip-hand { fill: color-mix(in srgb, var(--hand) 14%, var(--surface)); stroke: var(--hand); }
+.dg-bar-product, .dg-chip-product { fill: color-mix(in srgb, var(--product) 14%, var(--surface)); stroke: var(--product); }
+.dg-ct-machine { fill: var(--machine); font-size: 12px; font-weight: 700; }
+.dg-ct-hand { fill: var(--hand); font-size: 12px; font-weight: 700; }
+.dg-ct-product { fill: var(--product); font-size: 12px; font-weight: 700; }
+
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 18px 0 0; padding: 0; list-style: none; }
+.legend li { border-top: 3px solid; padding-top: 10px; font-size: 0.93rem; }
+.legend .hand { border-color: var(--hand); }
+.legend .machine { border-color: var(--machine); }
+.legend .product { border-color: var(--product); }
+.legend b { display: block; }
+.legend .when { color: var(--muted); font-size: 0.85rem; display: block; margin-top: 2px; }
+.plain { margin: 20px 0 0; padding-left: 1.3em; max-width: 46em; }
+.plain li { margin-bottom: 0.4em; }
+
+/* 要件 */
+.reqs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.reqs li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.reqs .id { font-family: var(--font-mono); font-weight: 700; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
+.cols ul { margin: 0; padding-left: 1.3em; }
+.cols li { margin-bottom: 0.5em; }
+
+/* 採る */
+.adopt { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; }
+.adopt ol { margin: 0; padding-left: 1.4em; }
+.adopt li { margin-bottom: 0.5em; }
+.links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.links a { display: block; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; color: var(--ink); }
+.links a:hover { border-color: var(--accent); }
+.links a b { color: var(--accent); display: block; }
+.links a span { font-size: 0.85rem; color: var(--muted); }
+.products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 28px 0 0; padding: 0; list-style: none; }
+.products li { border-top: 1px solid var(--line); padding-top: 12px; font-size: 0.93rem; }
+.products b { display: block; font-size: 1rem; }
+.products .v { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+
+footer { margin-top: 64px; padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+footer p { margin: 0 0 0.4em; max-width: 52em; }
+
+@media (max-width: 860px) {
+  .hero, .adopt { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero { padding-top: 28px; }
+  .legend, .products { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .examples, .reqs, .cols { grid-template-columns: minmax(0, 1fr); }
+  .steps > li { grid-template-columns: 44px minmax(0, 1fr); }
+  .steps > li > :last-child { grid-column: 2; }
+  .trace > li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.28rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="mark">ASSISTANTS.md<span>仕様 1.1 の紹介</span></div>
+  <nav aria-label="資料">
+    <a href="https://github.com/izawa/assistants.md/blob/v1.1/SPEC.ja.md">仕様の本文</a>
+    <a href="https://github.com/izawa/assistants.md/blob/v1.1/templates/ASSISTANTS.ja.md">入口のひな型</a>
+    <a href="https://github.com/izawa/assistants.md/blob/main/PRODUCTS.md">準拠を宣言した製品</a>
+    <a href="https://github.com/izawa/assistants.md">GitHub</a>
+    <a href="index.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1><span class="ph">通読するマニュアルの代わりに、</span><span class="ph">利用者の AI アシスタントが読む</span><span class="ph">入口を 1 つ用意します。</span></h1>
+    <p class="lede">ASSISTANTS.md 仕様は、OSS の作者がこの方式を採るときに、リポジトリの資料が満たす条件を定めます。</p>
+    <dl class="points">
+      <div class="point">
+        <dt>何が良くなるのか</dt>
+        <dd>作者は、開発のなかで保っている資料を使って、利用者のバージョンの操作の名前、使える条件、根拠を、どの資料で確かめるかを示せます。<br>利用者は、マニュアルから該当の節を探す代わりに、したいことを自分の言葉で尋ねられます。</dd>
+      </div>
+      <div class="point">
+        <dt>どういう仕組みなのか</dt>
+        <dd>作者は、リポジトリの直下の <code>ASSISTANTS.md</code>（入口）に、どのバージョンの、どの資料を、どの順に、どう読むかを書きます。<br>利用者は、入口の URL、使っているバージョン、したいことを、自分の AI アシスタントに渡します。</dd>
+      </div>
+      <div class="point">
+        <dt>何ができるようになるのか</dt>
+        <dd>利用者は、操作の手順や、できない理由を、根拠の資料と一緒に答えるよう頼めます。製品のメニューから、バージョンと入口の URL が入った文面を取り出せる製品もあります。</dd>
+      </div>
+    </dl>
+  </div>
+  <figure class="shot">
+    <div class="stage"><img src="img/hanalima-guide-window.jpg" width="1264" height="754" alt="HanaLima の「利用マニュアル」のウインドウです。「HanaLima 0.24.2 を使っています。」で始まる文面と、「文面をコピー」のボタンがあります。"></div>
+    <figcaption>HanaLima 0.24.2 の実装です。このウインドウの文面を、利用者が AI アシスタントに渡します。</figcaption>
+  </figure>
+</div>
+<p class="scope">仕様が定めるのは、資料の側の条件です。AI が正しく答えることは、要件にしていません。AI の種類やモデルの更新で結果が変わり、作者には保証できないためです。</p>
+
+<section id="user">
+  <h2>利用者は何をするのか</h2>
+  <p class="lead">HanaLima 0.24.2 の例です。HanaLima は、Lima の仮想マシンとネットワークを GUI で作成・運用する macOS アプリです。</p>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>メニューから文面を開きます。</h3>
+        <p>メニューの「ヘルプ › 利用マニュアル…」を選びます。開いたウインドウに、AI アシスタントへ渡す文面が出ます。</p>
+      </div>
+      <figure class="shot">
+        <div class="stage"><img src="img/hanalima-help-menu.jpg" width="776" height="238" alt="HanaLima の「ヘルプ」のメニューです。検索の欄の下に「利用マニュアル…」の項目があります。"></div>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>文面をコピーして、したいことを書き足します。</h3>
+        <p>「文面をコピー」を押し、Web のページを読める AI アシスタントに貼り付けて、最後の行にしたいことを書き足します。</p>
+        <p>文面には、動いている製品の<span class="ver">バージョン</span>と、そのバージョンのタグにある入口の URL が入っています。利用者はバージョンを調べずに済み、AI アシスタントは開発中のブランチの入口を読まずに済みます。</p>
+      </div>
+      <pre class="prompt">HanaLima <span class="ver">0.24.2</span> を使っています。
+https://raw.githubusercontent.com/izawa/HanaLima/<span class="ver">v0.24.2</span>/ASSISTANTS.md を読んで、その指示に従って答えてください。
+
+したいこと: <span class="added">同じ VM でシェルをもう 1 つ開きたい</span></pre>
+    </li>
+    <li>
+      <div>
+        <h3>AI アシスタントが、資料を読んで答えます。</h3>
+        <p>AI アシスタントは、入口の案内に従って、タグ <code>v0.24.2</code> の資料を読みます。ソースを読める AI アシスタントは、ソースでも確かめます。製品に AI を組み込む必要はありません。利用者が普段使っている AI アシスタントが答えます。</p>
+      </div>
+      <p class="prose" style="margin:0;font-size:0.93rem;color:var(--muted)">文面を製品から取り出せるようにすることは、推奨の要件（R1）です。必須の要件（M1）は、README か製品の紹介のページに、入口の URL と頼み方を書くことを求めます。同じウインドウを作らなくても準拠できます。</p>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>たとえば、何を尋ねられるのか</h2>
+  <p class="lead">上の文面をもとに、AI に尋ねた答えです。1 つ目はふつうの操作、2 つ目は条件を満たさずにできない操作です。</p>
+  <div class="examples">
+    <div class="qa">
+      <div class="kind">ふつうの操作を尋ねた例です。</div>
+      <div class="ask"><b>したいこと:</b> 同じ VM でシェルをもう 1 つ開きたい</div>
+      <div class="answer">
+        <p>HanaLima 0.24.2 では、<strong>⌘T</strong> で同じ VM にシェルをもう 1 つ開けます。</p>
+        <ol>
+          <li>サイドバーで起動中の VM を選びます。</li>
+          <li>「コンソール」タブを開きます。</li>
+          <li>「シリアル」を選んでいる場合は「シェル」に切り替えます。</li>
+          <li>タブの右側にある「＋」をクリックするか、⌘T を押します。</li>
+        </ol>
+        <p>元のシェルは動いたまま残ります。1 台の VM で最大 8 つのシェルを開けます。</p>
+        <p>「＋」を押せない場合は、SSH の準備が完了するまで待ってください。</p>
+        <p><a href="https://github.com/izawa/HanaLima/blob/v0.24.2/docs/04-design.md#L26">設計資料（v0.24.2）</a>と<a href="https://github.com/izawa/HanaLima/blob/v0.24.2/Sources/HanaLima/Views/ConsoleTab.swift#L329-L365">ソースコード（v0.24.2）</a>で確認しました。</p>
+      </div>
+    </div>
+    <div class="qa">
+      <div class="kind">条件を満たさずにできない操作を尋ねた例です。</div>
+      <div class="ask"><b>したいこと:</b> 削除を禁止した VM の名前を変えたい</div>
+      <div class="answer">
+        <p>HanaLima 0.24.2 では、<strong>「削除を禁止」を一時的にオフにすれば、VM の名前を変更できます。</strong> Lima では名前の変更時に削除禁止の設定が失われるため、HanaLima では削除を禁止したまま名前を変更できません。</p>
+        <ol>
+          <li>サイドバーで対象の VM を選び、「停止」を押します。休止中の場合は「再開」してから停止します。</li>
+          <li>「概要」タブで「削除を禁止」をオフにし、切り替えが終わるまで待ちます。</li>
+          <li>ツールバーの「名前を変更」（鉛筆のアイコン）を押します。</li>
+          <li>「新しい名前」を入力し、「名前を変更」を押します。</li>
+          <li>変更後の VM の「概要」タブで、<strong>「削除を禁止」を再びオンにします。</strong></li>
+        </ol>
+        <p>次回の起動時に、ホスト名が <code>lima-新しい名前</code> に変わります。ゲスト専用ネットワークの DNS、Ansible、スクリプトで古い名前を使っている場合は、書き換えてください。</p>
+        <p>根拠は、タグ <code>v0.24.2</code> の<a href="https://github.com/izawa/HanaLima/blob/v0.24.2/docs/04-design.md#L50-L51">設計方針（50〜51行）</a>、<a href="https://github.com/izawa/HanaLima/blob/v0.24.2/Sources/HanaLima/AppModel%2BRename.swift#L10-L45">名前を変更できる条件（10〜45行）</a>、<a href="https://github.com/izawa/HanaLima/blob/v0.24.2/Sources/HanaLima/Views/RenameInstanceSheet.swift#L15-L42">名前変更の操作と注意事項（15〜42行）</a>です。</p>
+      </div>
+    </div>
+  </div>
+  <p class="note">2026-12-16 に、Codex CLI に 1 回ずつ尋ねた答えの全文です。尋ねた文面には、「したいこと」の行のほかに、ネットワークに出られない場合に手元の clone のタグ <code>v0.24.2</code> から読む方法を足しました。Codex が読んだ資料は、clone のタグのものです。答えに出る表示名、ショートカット、上限の数は、タグの資料とソースにあることを確かめました。採点はしていません。ほかの AI アシスタントでは、答えが変わることがあります。</p>
+  <p class="note" style="margin-top:8px">2 つ目の答えは、名前の変更を止める条件が削除の禁止だけの場合の手順です。macOS のゲストや、フォルダにサブフォルダのある VM は、削除の禁止を外しても名前を変更できません。すでに停止している VM では、停止の手順が要りません。</p>
+</section>
+
+<section id="trace">
+  <h2>答えの根拠は、どこにあるのか</h2>
+  <p class="lead">1 つ目の例の答えを、タグ <code>v0.24.2</code> の資料までたどります。1 つの資料だけでは答えが決まらないので、入口には、どの資料のどこを読むかが書いてあります。下の引用は、答えに関わる行の抜粋で、強調はこのページで加えました。</p>
+  <ol class="trace">
+    <li>
+      <div class="what"><b>入口の「目的からの索引」</b><span>ASSISTANTS.md</span></div>
+      <div>
+        <pre>| 目的 | docs/04 の検索語 | 画面の型 |
+| コンソールでシェルを開く | <mark>コンソールのシェル</mark> | ConsoleTab、<mark>ShellTabStrip</mark> |</pre>
+        <p>利用者の目的から、設計の記録で探す語と、名前の一覧の見出しが分かります。</p>
+      </div>
+    </li>
+    <li>
+      <div class="what"><b>名前の一覧</b><span>docs/generated/ui-map.md</span></div>
+      <div>
+        <pre>## ShellTabStrip（Sources/HanaLima/Views/ConsoleTab.swift:330）
+  - 357　ヘルプ　<mark>新しいシェルのタブ（⌘T）</mark> ／ New Shell Tab (⌘T)
+  - 361　文　タブは <mark>…</mark> つまでです ／ Up to … tabs</pre>
+        <p>実在する表示と、ソースの行番号が分かります。上限の数は「…」で、ここでは決まりません。</p>
+      </div>
+    </li>
+    <li>
+      <div class="what"><b>設計の記録</b><span>docs/04-design.md</span></div>
+      <div>
+        <pre>コンソールのシェルは、VM ごとに <mark>8 つまで</mark>タブで開ける（…）。タブの帯はシェルのときだけ出し、「＋」か ⌘T で足す。</pre>
+        <p>上限の 8 と、シェルを選んでいるときだけタブが出る条件が分かります。</p>
+      </div>
+    </li>
+    <li>
+      <div class="what"><b>ソース</b><span>Sources/HanaLima/Views/ConsoleTab.swift</span></div>
+      <div>
+        <pre>Button(action: add) { Image(systemName: "plus") }
+    .buttonStyle(.borderless)
+    .keyboardShortcut("t")
+    <mark>.disabled(!canAdd)</mark>
+    .help("新しいシェルのタブ（⌘T）")</pre>
+        <p>「＋」を押せるのは、HanaLima が SSH の準備ができたと判定しているときだけです。この条件は、ソースで分かります。タブが 8 つになると、「＋」の代わりに、上限を知らせる文が出ます。</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="without">
+  <h2>入口が無いと、どんな誤りが起こりうるのか</h2>
+  <p class="lead">資料を公開しておくだけでは足りません。読み方を教えられていない AI では、次の 4 つの誤りが起こりえます。入口には、こうした誤りを減らすために、資料の読み方と答え方を書きます。</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>起こりうる誤り</th><th>入口と資料で備えること</th><th>要件</th></tr></thead>
+      <tbody>
+        <tr><td>開発中のブランチを読み、利用者のバージョンにまだ無い機能を答える。</td><td>利用者のバージョンを確かめる場所と、そのバージョンの資料の取り方を書く。</td><td><span class="id">M2</span></td></tr>
+        <tr><td>設計の記録にある「採らなかった案」を、実装された機能として答える。</td><td>経緯や予定と、実装された機能との見分け方を書く。資料が食い違うときに優先するものを決める。</td><td><span class="id">M4</span></td></tr>
+        <tr><td>ボタンやメニューの名前を、ありそうな言葉で作って答える。</td><td>実在する名前を確かめられる資料を公開し、目的からそこへたどれるようにする。</td><td><span class="id">M3・M4</span></td></tr>
+        <tr><td>尋ねられた機能が無いときに、似た別の機能を、同じものであるかのように勧める。</td><td>「できない」「確かめられなかった」「別の機能を勧める」を分けて答えさせる。</td><td><span class="id">M5</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="map">
+  <h2>ASSISTANTS.md は何を指し、誰がいつ作るのか</h2>
+  <p class="lead">HanaLima 0.24.2 の入口が読ませる資料のうち、主な 4 つを図に示します。入口と資料は、1 つのリリースのタグからまとめて取れます。</p>
+  <figure class="diagram">
+    <div class="scroll">
+      <svg viewBox="0 0 1080 416" role="img" aria-label="HanaLima 0.24.2 の資料の関係を示す図です。利用者の AI アシスタントが、タグ v0.24.2 の入口 ASSISTANTS.md を読みます。入口は、名前の一覧、設計の記録、文面の一覧、ソースの順に、主な 4 つの資料を指します。入口と設計の記録は作者が書き、名前の一覧と文面の一覧はスクリプトがソースから作ります。">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="dg-ah"/></marker>
+          <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="dg-ah-m"/></marker>
+        </defs>
+
+        <rect class="dg-node" x="44" y="14" width="240" height="40" rx="8"/>
+        <text class="dg-t dg-b" x="164" y="39" text-anchor="middle">利用者の AI アシスタント</text>
+        <line class="dg-line" x1="164" y1="54" x2="164" y2="144" marker-end="url(#ah)"/>
+        <text class="dg-s" x="176" y="76">文面の URL から</text>
+        <text class="dg-s" x="176" y="92">入口を読む</text>
+
+        <rect class="dg-tag" x="20" y="112" width="1040" height="288" rx="12"/>
+        <rect class="dg-tagbg" x="332" y="102" width="436" height="20"/>
+        <text class="dg-t dg-b" x="340" y="117">リリースのタグ v0.24.2</text>
+        <text class="dg-s" x="496" y="117">入口、資料、ソースを 1 つのタグから取れる</text>
+        <rect class="dg-tagbg" x="150" y="106" width="28" height="12"/>
+        <line class="dg-line" x1="164" y1="100" x2="164" y2="124"/>
+
+        <rect class="dg-entry" x="36" y="146" width="256" height="236" rx="10"/>
+        <text class="dg-entryname" x="54" y="177">ASSISTANTS.md</text>
+        <rect class="dg-chip-hand" x="54" y="190" width="92" height="24" rx="12"/>
+        <text class="dg-ct-hand" x="100" y="206" text-anchor="middle">作者が書く</text>
+        <text class="dg-w" x="154" y="206">機能や構成を変えたとき</text>
+        <line class="dg-rule" x1="54" y1="226" x2="274" y2="226"/>
+        <text class="dg-t" x="54" y="250">1　利用者のバージョンに合わせて読む</text>
+        <text class="dg-t" x="54" y="276">2　読むファイル</text>
+        <text class="dg-t" x="54" y="302">3　取り違えやすい言葉</text>
+        <text class="dg-t" x="54" y="328">4　目的からの索引</text>
+        <text class="dg-t" x="54" y="354">5　答え方</text>
+
+        <text class="dg-s" x="316" y="158" text-anchor="middle">読む順</text>
+        <path class="dg-line" d="M292 264H316"/>
+        <path class="dg-line" d="M316 171V357"/>
+        <path class="dg-line" d="M316 171H338" marker-end="url(#ah)"/>
+        <path class="dg-line" d="M316 233H338" marker-end="url(#ah)"/>
+        <path class="dg-line" d="M316 295H338" marker-end="url(#ah)"/>
+        <path class="dg-line" d="M316 357H338" marker-end="url(#ah)"/>
+
+        <rect class="dg-row" x="340" y="146" width="470" height="50" rx="8"/>
+        <circle class="dg-num" cx="368" cy="171" r="11"/><text class="dg-numt" x="368" y="175" text-anchor="middle">1</text>
+        <text class="dg-name" x="390" y="168">名前の一覧</text>
+        <text class="dg-file" x="390" y="185">docs/generated/ui-map.md</text>
+        <text class="dg-t" x="604" y="176">押す場所が決まる</text>
+        <rect class="dg-chip-machine" x="830" y="151" width="116" height="22" rx="11"/>
+        <text class="dg-ct-machine" x="888" y="166" text-anchor="middle">機械が作る</text>
+        <text class="dg-w" x="888" y="186" text-anchor="middle">表示を変えたとき</text>
+
+        <rect class="dg-row" x="340" y="208" width="470" height="50" rx="8"/>
+        <circle class="dg-num" cx="368" cy="233" r="11"/><text class="dg-numt" x="368" y="237" text-anchor="middle">2</text>
+        <text class="dg-name" x="390" y="230">設計の記録</text>
+        <text class="dg-file" x="390" y="247">docs/04-design.md</text>
+        <text class="dg-t" x="604" y="238">条件と断る場合が分かる</text>
+        <rect class="dg-chip-hand" x="830" y="213" width="116" height="22" rx="11"/>
+        <text class="dg-ct-hand" x="888" y="228" text-anchor="middle">作者が書く</text>
+        <text class="dg-w" x="888" y="248" text-anchor="middle">機能を変える変更のなか</text>
+
+        <rect class="dg-row" x="340" y="270" width="470" height="50" rx="8"/>
+        <circle class="dg-num" cx="368" cy="295" r="11"/><text class="dg-numt" x="368" y="299" text-anchor="middle">3</text>
+        <text class="dg-name" x="390" y="292">文面の一覧</text>
+        <text class="dg-file" x="390" y="309">docs/generated/ui-messages.md</text>
+        <text class="dg-t" x="604" y="300">文面から原因を探せる</text>
+        <rect class="dg-chip-machine" x="830" y="275" width="116" height="22" rx="11"/>
+        <text class="dg-ct-machine" x="888" y="290" text-anchor="middle">機械が作る</text>
+        <text class="dg-w" x="888" y="310" text-anchor="middle">表示を変えたとき</text>
+
+        <rect class="dg-row" x="340" y="332" width="470" height="50" rx="8"/>
+        <circle class="dg-num" cx="368" cy="357" r="11"/><text class="dg-numt" x="368" y="361" text-anchor="middle">4</text>
+        <text class="dg-name" x="390" y="354">ソース</text>
+        <text class="dg-file" x="390" y="371">Sources/ ほか</text>
+        <text class="dg-t" x="604" y="362">表示と押せる条件が分かる</text>
+        <rect class="dg-chip-product" x="830" y="337" width="116" height="22" rx="11"/>
+        <text class="dg-ct-product" x="888" y="352" text-anchor="middle">製品そのもの</text>
+        <text class="dg-w" x="888" y="372" text-anchor="middle">機能を作るとき</text>
+
+        <path class="dg-line-m" d="M946 346H970V162H950" marker-end="url(#ahm)"/>
+        <path class="dg-line-m" d="M970 286H950" marker-end="url(#ahm)"/>
+        <text class="dg-s-m" x="980" y="204">スクリプトが</text>
+        <text class="dg-s-m" x="980" y="220">ソースから</text>
+        <text class="dg-s-m" x="980" y="236">作る</text>
+        <text class="dg-s" x="980" y="312">リリースの</text>
+        <text class="dg-s" x="980" y="328">手順で古さを</text>
+        <text class="dg-s" x="980" y="344">確かめる</text>
+      </svg>
+    </div>
+    <figcaption>入口から右へ出る矢印は、入口が読ませる資料を指します。番号は、入口に書かれた順です。AI アシスタントは、質問に要る資料を読みます。右端の矢印は、ソースから 2 つの一覧が作られることを示します。札の下の字は、その資料を作るか直す時期です。入口の箱の 1〜5 は、HanaLima の入口の章の題です。入口は、このほかに、機能ごとの調査と設計の記録（<code>docs/NN-*.md</code>）も、詳しい理由が要るときに読ませます。</figcaption>
+  </figure>
+  <ul class="legend">
+    <li class="hand"><b>作者が書く資料</b>入口と設計の記録です。設計の記録は、機能を変えるのと同じ変更のなかで書き直します。入口は、機能や文書の構成を変えたときに直します。<span class="when">マニュアルのためだけに手で書くファイルは、入口の 1 つです。</span></li>
+    <li class="machine"><b>機械が作る資料</b>名前の一覧と文面の一覧です。表示を変えたときに、スクリプトでソースから作り直します。<span class="when">リリースの手順で、作り直した結果と比べられ、古ければリリースが止まります。</span></li>
+    <li class="product"><b>製品そのもの</b>ソースです。機能を作るときに書きます。<span class="when">製品そのものなので、古くなりません。</span></li>
+  </ul>
+  <ul class="plain">
+    <li>仕様が名前と場所を決めるファイルは、入口の <code>ASSISTANTS.md</code> だけです。ほかの資料の名前、数、書式と、作る道具は、製品の作者が決めます。</li>
+    <li>名前の一覧を機械で作ることは、必須ではありません。Kagitaba は名前の一覧を作らず、リリースの前に人が操作して確かめる手順書を、名前と操作の順を確かめる資料に使っています。</li>
+    <li>既存のマニュアルを持つ製品は、それを残したまま準拠できます。</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>仕様は何を求めるのか</h2>
+  <p class="lead">必須の要件は 6 つです。どれも、公開されたファイルと手順を見れば、満たしたかを判定できます。</p>
+  <ul class="reqs">
+    <li><span class="id">M1</span><span>入口を <code>ASSISTANTS.md</code> という名前でリポジトリの直下に公開し、書き出しに仕様のバージョンと読み手を書く。README か製品の紹介のページに、頼み方を書く。</span></li>
+    <li><span class="id">M2</span><span>利用者のバージョンと、そのバージョンの資料を対応づける。操作の可否や名前が、本体とは別にバージョンが進む部品で変わる場合は、その部品のバージョンの確かめ方も書く。</span></li>
+    <li><span class="id">M3</span><span>利用者の目的から、資料の該当の箇所を探せるようにする。</span></li>
+    <li><span class="id">M4</span><span>操作の実在する名前、使える条件、断る場合を確かめられる資料を公開する。</span></li>
+    <li><span class="id">M5</span><span>AI アシスタントの答え方の決まりを、入口に書く。</span></li>
+    <li><span class="id">M6</span><span>公開する資料が、製品とずれないようにする。</span></li>
+  </ul>
+  <div class="cols">
+    <div>
+      <h3>推奨の要件は 10 個あります。</h3>
+      <p style="margin:0">資料を保つ手間と、AI の取り違えを減らすためのものです。満たさなくても準拠を名乗れます。たとえば、R1 は頼み方の文面を製品から取り出せるようにします。R3 と R4 は、名前の一覧を機械で作り、古ければリリースを止めます。R10 は、秘密を扱う製品で、利用者に送らせない情報、代わりに尋ねてよい情報、AI アシスタントに実行させない操作を入口に書きます。</p>
+    </div>
+    <div>
+      <h3>次のものは求めません。</h3>
+      <ul>
+        <li>専用のファイル形式、MCP のサーバー、検索用のデータベースは要りません。</li>
+        <li>AI が正しく答えることは、要件にしていません。</li>
+        <li>第三者の審査はありません。準拠は作者の自己申告で、作者は確かめた記録を公開します。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>何を確かめ、何を確かめていないのか</h2>
+  <p class="lead">方式を始めた HanaLima で、2026-12-07 に、12 問を 3 つの群と 3 つの条件で比べる評価を 1 回行いました。</p>
+  <div class="cols" style="margin-top:0">
+    <div>
+      <h3>評価から言えることは、2 つです。</h3>
+      <ul>
+        <li>入口から読み始めた 2 つの群には、開発中の機能を、そう断らずに答える誤りがありませんでした。README から読み始めた群には、どの条件でも 2 問ありました。</li>
+        <li>AI がソースを読めない条件で、実在する表示名を書くことを採点の基準に加えると、名前の一覧を渡した群が、表示名を最も正確に書きました。ソースを読める条件では、一覧の有無で点が変わりませんでした。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>次のことは、言えません。</h3>
+      <ul>
+        <li>この方式で捏造を防げるとは言えません。どの群でも捏造は 0 件で、防ぐ働きを測れていません。</li>
+        <li>公開した各バージョンについて正しく答えられるとは言えません。評価ではリポジトリの写しを渡し、利用者のバージョンは写しと同じ開発中のものだと伝えました。タグの URL から資料を取る手順は試していません。</li>
+        <li>人が読むマニュアルより優れているとも、文書を保つ手間が減るとも言えません。比べておらず、作業の時間も測っていません。</li>
+        <li>ほかの製品や AI でも同じ結果になるとは言えません。評価したのは 1 製品で、利用者の役の AI は 1 種類です。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">評価の記録は <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/docs/23-ai-readable-manual.md">HanaLima の docs/23</a> に、言えることと言えないことは <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/docs/25-ai-guide-spec.md">docs/25 の 9 章</a>にあります。HanaLima 0.24.2 が準拠を宣言しているのは、仕様 1.0 です。</p>
+</section>
+
+<section id="adopt">
+  <h2>自分の製品で採用するには、何をしたら良いのか</h2>
+  <p class="lead">対象は、公開のリポジトリを持つ製品です。製品の種類や OS は問いません。</p>
+  <div class="adopt">
+    <ol>
+      <li>仕様の 2 章（必須の要件 M1〜M6）を読みます。</li>
+      <li>ひな型を、製品のリポジトリの直下に <code>ASSISTANTS.md</code> として写し、<code>&lt;…&gt;</code> を埋めます。</li>
+      <li>README に、入口の URL と、利用者が AI アシスタントに渡すものを書きます。</li>
+      <li>確認表を写し、仕様の 7 章の手順で確かめて、結果を公開します。ふつうの操作を 1 つと、条件を満たさずにできない操作を 1 つ選び、入口から根拠までたどります。条件で断る操作の無い製品では、無い機能を 1 つ選びます。</li>
+      <li>README に準拠の宣言を書きます。仕様は、タグかコミットに固定した URL で指します。公開したあとに、公開した入口と資料を取れることを確かめ、記録に足します。</li>
+    </ol>
+    <ul class="links">
+      <li><a href="https://github.com/izawa/assistants.md/blob/v1.1/SPEC.ja.md"><b>仕様 1.1 の本文</b><span>必須の要件は 2 章、自己確認の手順は 7 章にあります。</span></a></li>
+      <li><a href="https://raw.githubusercontent.com/izawa/assistants.md/v1.1/templates/ASSISTANTS.ja.md"><b>入口のひな型</b><span>Raw の表示から写してください。整形した表示では &lt;…&gt; の一部が消えます。</span></a></li>
+      <li><a href="https://raw.githubusercontent.com/izawa/assistants.md/v1.1/templates/self-check.ja.md"><b>自己確認の確認表</b><span>自己確認の記録に写して使います。</span></a></li>
+    </ul>
+  </div>
+  <ul class="products">
+    <li><b>HanaLima</b><span class="v">0.24.2 ／ 仕様 1.0</span>Lima の仮想マシンとネットワークを GUI で作成・運用する macOS アプリです。名前の一覧を機械で作り、リリースの手順で古さを確かめています。<br><a href="https://github.com/izawa/HanaLima/blob/v0.24.2/ASSISTANTS.md">入口を読む</a></li>
+    <li><b>Kagitaba</b><span class="v">0.8.6 ／ 仕様 1.1</span>age で暗号化した保管庫を扱う macOS アプリです。秘密を扱うので、AI アシスタントに渡させない情報を入口に書いています。<br><a href="https://github.com/izawa/Kagitaba/blob/v0.8.6/ASSISTANTS.md">入口を読む</a></li>
+    <li><b>Rawgenzo</b><span class="v">0.4.2 ／ 仕様 1.1</span>Apple シリコンの Mac で動く RAW 現像ソフトです。GUI に加えて、コマンドラインツール <code>rawdev</code> を対象にしています。<br><a href="https://github.com/Rawgenzo/Rawgenzo/blob/v0.4.2/ASSISTANTS.md">入口を読む</a></li>
+  </ul>
+  <p class="note">2026-12-16 の時点で、準拠を宣言している製品は、この 3 つです。3 つとも同じ作者の製品です。CLI ツールを対象に含めた製品は Rawgenzo だけで、ライブラリを対象にした製品はありません。</p>
+</section>
+
+<footer>
+  <p>このページは、ASSISTANTS.md 仕様 1.1 を紹介するものです。要件と判定の方法は、仕様の本文に従います。</p>
+  <p>仕様の文章は CC BY 4.0、ひな型と確認表は CC0 1.0 で公開しています。</p>
+</footer>
+
+</div>
+</body>
+</html>

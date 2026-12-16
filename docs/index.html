@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An introduction to the ASSISTANTS.md spec</title>
+<meta name="description" content="An introduction to the ASSISTANTS.md approach, in which a product provides one entry file for the user’s AI assistant instead of a manual to read from start to finish, and to the ASSISTANTS.md spec that sets out its requirements.">
+<style>
+:root {
+    --bg: #ffffff;
+  --surface: #f5f8fd;
+  --ink: #0f1c2e;
+  --muted: #52607a;
+  --line: #d3ddea;
+  --machine: #0a706c;
+  --hand: #1a56c4;
+  --accent: #1a56c4;
+  --product: #52607a;
+  --stage: #f5f8fd;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0c1524;
+    --surface: #131f33;
+    --ink: #e6edf7;
+    --muted: #9aa9c0;
+    --line: #26354d;
+    --machine: #4fd1c5;
+    --hand: #7fb0ff;
+    --accent: #7fb0ff;
+    --product: #a7b4c8;
+    --stage: #e8eef7;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1524;
+  --surface: #131f33;
+  --ink: #e6edf7;
+  --muted: #9aa9c0;
+  --line: #26354d;
+  --machine: #4fd1c5;
+  --hand: #7fb0ff;
+  --accent: #7fb0ff;
+  --product: #a7b4c8;
+  --stage: #e8eef7;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-feature-settings: "palt" 0;
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code, pre, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 0.1em 0.35em; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.prose { max-width: 40em; }
+.prose p { margin: 0 0 1em; }
+
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.mark { font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; }
+.mark span { font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: 0.85rem; margin-left: 0.6em; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.9rem; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 40px 0 24px; }
+.hero h1 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); line-height: 1.3; margin: 0 0 12px; text-wrap: balance; letter-spacing: 0.01em; }
+.hero h1 .ph { display: inline-block; }
+.hero .lede { margin: 0 0 20px; max-width: 34em; color: var(--muted); }
+.shot { margin: 0; }
+.shot .stage { background: var(--stage); border: 1px solid var(--line); border-radius: 12px; padding: 6px; overflow: hidden; }
+.shot figcaption, figure figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+
+.points { display: grid; gap: 14px; margin: 0; }
+.point { border-left: 3px solid var(--accent); padding-left: 14px; }
+.point dt { font-weight: 700; }
+.point dd { margin: 0; font-size: 0.94rem; line-height: 1.6; }
+.scope { margin: 8px 0 0; padding: 12px 16px; border-left: 3px solid var(--hand); background: color-mix(in srgb, var(--hand) 8%, var(--surface)); font-size: 0.95rem; max-width: 46em; }
+
+section { padding: 56px 0 8px; }
+section > h2 { font-size: 1.4rem; line-height: 1.35; margin: 0 0 6px; text-wrap: balance; }
+section > .lead { color: var(--muted); margin: 0 0 24px; max-width: 42em; }
+h3 { font-size: 1.02rem; margin: 0 0 6px; }
+
+.steps { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 20px; align-items: start; counter-increment: step; }
+.steps > li::before { content: counter(step); font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; }
+.steps p { margin: 0 0 0.6em; }
+.prompt { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ver { background: color-mix(in srgb, var(--machine) 18%, transparent); border-radius: 3px; padding: 0 0.15em; font-weight: 700; }
+.added { border-bottom: 2px solid var(--accent); padding: 0 0.1em; }
+
+.examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.qa { display: grid; gap: 10px; align-content: start; }
+.qa .kind { font-size: 0.82rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.qa .ask { background: color-mix(in srgb, var(--hand) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--hand) 35%, var(--line)); border-radius: 10px 10px 10px 2px; padding: 10px 14px; font-size: 0.95rem; }
+.qa .ask b { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+.qa .answer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px 10px 2px 10px; padding: 14px 18px; font-size: 0.92rem; line-height: 1.65; overflow-wrap: anywhere; }
+.qa .answer p { margin: 0 0 0.7em; }
+.qa .answer ol, .qa .answer ul { margin: 0 0 0.7em; padding-left: 1.5em; }
+.qa .answer p:last-child { margin-bottom: 0; }
+.note { font-size: 0.86rem; color: var(--muted); max-width: 52em; margin: 18px 0 0; }
+
+.trace { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.trace > li { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 6px 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.trace .what b { display: block; }
+.trace .what span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.trace pre { margin: 0 0 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.trace p { margin: 0; font-size: 0.93rem; }
+.trace p.tr { font-size: 0.84rem; color: var(--muted); margin: 0 0 6px; }
+mark { background: color-mix(in srgb, var(--machine) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 0.15em; }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.93rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); line-height: 1.7; }
+th { font-size: 0.82rem; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--ink); }
+td .id { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+
+.diagram { margin: 0; }
+.diagram .scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.diagram svg { display: block; width: 100%; min-width: 1000px; height: auto; font-family: var(--font-body); }
+.dg-node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.dg-tag { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.dg-tagbg { fill: var(--surface); }
+.dg-entry { fill: color-mix(in srgb, var(--hand) 7%, var(--surface)); stroke: var(--hand); stroke-width: 2; }
+.dg-row { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
+.dg-t { fill: var(--ink); font-size: 12.5px; }
+.dg-b { font-weight: 700; }
+.dg-name { fill: var(--ink); font-size: 13.5px; font-weight: 700; }
+.dg-file { fill: var(--muted); font-size: 11px; font-family: var(--font-mono); }
+.dg-entryname { fill: var(--ink); font-size: 16px; font-weight: 700; font-family: var(--font-mono); }
+.dg-s { fill: var(--muted); font-size: 11.5px; }
+.dg-w { fill: var(--muted); font-size: 10.5px; }
+.dg-s-m { fill: var(--machine); font-size: 11.5px; font-weight: 700; }
+.dg-line { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+.dg-line-m { stroke: var(--machine); stroke-width: 1.6; fill: none; }
+.dg-rule { stroke: var(--line); stroke-width: 1; }
+.dg-ah { fill: var(--ink); }
+.dg-ah-m { fill: var(--machine); }
+.dg-num { fill: var(--ink); }
+.dg-numt { fill: var(--bg); font-size: 12px; font-weight: 700; font-family: var(--font-mono); }
+.dg-bar-machine, .dg-chip-machine { fill: color-mix(in srgb, var(--machine) 14%, var(--surface)); stroke: var(--machine); }
+.dg-bar-hand, .dg-chip-hand { fill: color-mix(in srgb, var(--hand) 14%, var(--surface)); stroke: var(--hand); }
+.dg-bar-product, .dg-chip-product { fill: color-mix(in srgb, var(--product) 14%, var(--surface)); stroke: var(--product); }
+.dg-ct-machine { fill: var(--machine); font-size: 12px; font-weight: 700; }
+.dg-ct-hand { fill: var(--hand); font-size: 12px; font-weight: 700; }
+.dg-ct-product { fill: var(--product); font-size: 12px; font-weight: 700; }
+
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 18px 0 0; padding: 0; list-style: none; }
+.legend li { border-top: 3px solid; padding-top: 10px; font-size: 0.93rem; }
+.legend .hand { border-color: var(--hand); }
+.legend .machine { border-color: var(--machine); }
+.legend .product { border-color: var(--product); }
+.legend b { display: block; }
+.legend .when { color: var(--muted); font-size: 0.85rem; display: block; margin-top: 2px; }
+.plain { margin: 20px 0 0; padding-left: 1.3em; max-width: 46em; }
+.plain li { margin-bottom: 0.4em; }
+
+.reqs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.reqs li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.reqs .id { font-family: var(--font-mono); font-weight: 700; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
+.cols ul { margin: 0; padding-left: 1.3em; }
+.cols li { margin-bottom: 0.5em; }
+
+.adopt { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; }
+.adopt ol { margin: 0; padding-left: 1.4em; }
+.adopt li { margin-bottom: 0.5em; }
+.links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.links a { display: block; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; color: var(--ink); }
+.links a:hover { border-color: var(--accent); }
+.links a b { color: var(--accent); display: block; }
+.links a span { font-size: 0.85rem; color: var(--muted); }
+.products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 28px 0 0; padding: 0; list-style: none; }
+.products li { border-top: 1px solid var(--line); padding-top: 12px; font-size: 0.93rem; }
+.products b { display: block; font-size: 1rem; }
+.products .v { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+
+footer { margin-top: 64px; padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+footer p { margin: 0 0 0.4em; max-width: 52em; }
+
+@media (max-width: 860px) {
+  .hero, .adopt { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero { padding-top: 28px; }
+  .legend, .products { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .examples, .reqs, .cols { grid-template-columns: minmax(0, 1fr); }
+  .steps > li { grid-template-columns: 44px minmax(0, 1fr); }
+  .steps > li > :last-child { grid-column: 2; }
+  .trace > li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.28rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="mark">ASSISTANTS.md<span>An introduction to spec 1.1</span></div>
+  <nav aria-label="Documents">
+    <a href="https://github.com/izawa/assistants.md/blob/v1.1/SPEC.md">The spec</a>
+    <a href="https://github.com/izawa/assistants.md/blob/v1.1/templates/ASSISTANTS.md">Entry file template</a>
+    <a href="https://github.com/izawa/assistants.md/blob/main/PRODUCTS.md">Products that declare conformance</a>
+    <a href="https://github.com/izawa/assistants.md">GitHub</a>
+    <a href="index.ja.html" lang="ja" hreflang="ja">日本語</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Instead of a manual to read from start to finish, provide one entry file for the user’s AI assistant to read.</h1>
+    <p class="lede">The ASSISTANTS.md spec sets out the requirements that the materials in a repository must meet when an open-source author adopts this approach.</p>
+    <dl class="points">
+      <div class="point">
+        <dt>What are the benefits?</dt>
+        <dd>The author can use materials already maintained during development to show where to verify the names of operations and the conditions for using them, and where to find the supporting evidence, for the user’s version.<br>The user can ask in their own words how to do what they want, instead of searching a manual for the right section.</dd>
+      </div>
+      <div class="point">
+        <dt>How does it work?</dt>
+        <dd>In the entry file, <code>ASSISTANTS.md</code>, at the root of the repository, the author explains which materials to read for which version, in what order, and how to read them.<br>The user gives their own AI assistant the URL of the entry file, the version they use, and what they want to do.</dd>
+      </div>
+      <div class="point">
+        <dt>What does it make possible?</dt>
+        <dd>The user can ask the AI assistant to explain how to perform an operation or why it is unavailable, and to cite the supporting materials. In some products, users can also get the request text from a menu, with the version and the URL of the entry file already filled in.</dd>
+      </div>
+    </dl>
+  </div>
+  <figure class="shot">
+    <div class="stage"><img src="img/hanalima-guide-window.en.jpg" width="1264" height="754" alt="The User Guide window in HanaLima. It contains the request text, which begins with “I’m using HanaLima 0.24.2.” and a Copy Text button."></div>
+    <figcaption>The implementation in HanaLima 0.24.2. The user gives the text in this window to an AI assistant.</figcaption>
+  </figure>
+</div>
+<p class="scope">The spec sets conditions on the materials. Correct answers from the AI are not a requirement, because results vary with the type of AI and with model updates, and the author cannot guarantee them.</p>
+
+<section id="user">
+  <h2>What does the user do?</h2>
+  <p class="lead">This example uses HanaLima 0.24.2, a macOS app for creating and running Lima virtual machines and networks in a GUI.</p>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Open the request text from the menu.</h3>
+        <p>Choose “Help › User Guide…” from the menu. The window that opens shows the text to give to an AI assistant.</p>
+      </div>
+      <figure class="shot">
+        <div class="stage"><img src="img/hanalima-help-menu.en.jpg" width="750" height="214" alt="The Help menu in HanaLima. Below the search field is the User Guide… item."></div>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Copy the text and add what you want to do.</h3>
+        <p>Click “Copy Text,” paste the text into an AI assistant that can read web pages, and add what you want to do on the last line.</p>
+        <p>The text contains the <span class="ver">version</span> of the running product and the URL of the entry file at that version’s tag. The user does not have to look up the version, and the AI assistant does not have to read the entry file on the development branch.</p>
+      </div>
+      <pre class="prompt">I’m using HanaLima <span class="ver">0.24.2</span>.
+Read https://raw.githubusercontent.com/izawa/HanaLima/<span class="ver">v0.24.2</span>/ASSISTANTS.md and follow its instructions to answer.
+
+What I want to do: <span class="added">Open another shell in the same VM</span></pre>
+    </li>
+    <li>
+      <div>
+        <h3>The AI assistant reads the materials and answers.</h3>
+        <p>Following the directions in the entry file, the AI assistant reads the materials at the tag <code>v0.24.2</code>. An AI assistant that can read source code also checks the source code. The product does not need a built-in AI. The AI assistant the user already uses gives the answer.</p>
+      </div>
+      <p class="prose" style="margin:0;font-size:0.93rem;color:var(--muted)">Letting users get the request text from within the product is a recommended item (R1). The required item M1 requires the README or the product’s introduction page to give the URL of the entry file and explain how to ask for help. A product can conform without a window like this one.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>What kinds of questions can users ask?</h2>
+  <p class="lead">The following examples show how an AI answered two requests based on the text above. The first request concerns a routine operation. The second concerns an operation that is unavailable because a condition is not met.</p>
+  <div class="examples">
+    <div class="qa">
+      <div class="kind">A question about a routine operation</div>
+      <div class="ask"><b>What I want to do:</b> Open another shell in the same VM</div>
+      <div class="answer">
+        <p>In <strong>HanaLima 0.24.2</strong>, you can open another shell in the same VM by pressing <strong>⌘T</strong>.</p>
+        <ol>
+          <li>Select the running VM in the sidebar.</li>
+          <li>Open the <strong>Console</strong> tab.</li>
+          <li>Select <strong>Shell</strong> if the Shell/Serial selector is visible.</li>
+          <li>Click <strong>+</strong> (New Shell Tab) or press <strong>⌘T</strong>.</li>
+        </ol>
+        <p>A new shell opens in a separate tab. Your existing shell remains running, even when you switch tabs or VMs.</p>
+        <p><strong>Things to know</strong></p>
+        <ul>
+          <li>The VM must be running and SSH must be ready.</li>
+          <li>You can open up to <strong>8 shell tabs per VM</strong>. If you need more, use <code>tmux</code> inside a shell.</li>
+          <li>The <strong>Serial</strong> console does not support multiple tabs.</li>
+        </ul>
+        <p>Verified against the local v0.24.2 tag: <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/Sources/HanaLima/Views/ConsoleTab.swift#L283-L364">ConsoleTab.swift</a> and <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/Sources/LimaKit/ConsoleTabList.swift#L9-L28">ConsoleTabList.swift</a>.</p>
+      </div>
+    </div>
+    <div class="qa">
+      <div class="kind">A question about an operation that is unavailable because a condition is not met</div>
+      <div class="ask"><b>What I want to do:</b> Rename a VM that I have protected from deletion</div>
+      <div class="answer">
+        <p>In <strong>HanaLima 0.24.2</strong>, you must temporarily turn off deletion protection because Lima removes it when renaming a VM.</p>
+        <ol>
+          <li>Select your VM in the sidebar.</li>
+          <li>Click <strong>Stop</strong> if the VM is running. If it is hibernated, click <strong>Resume</strong>, then <strong>Stop</strong>.</li>
+          <li>Open the <strong>Overview</strong> tab.</li>
+          <li>Turn off <strong>Prevent Deletion</strong> and wait for the change to finish.</li>
+          <li>Click <strong>Rename</strong> (the pencil icon) in the toolbar.</li>
+          <li>Enter the <strong>New Name</strong> and click <strong>Rename</strong>.</li>
+          <li>Once the rename finishes, open <strong>Overview</strong> and turn <strong>Prevent Deletion</strong> back on.</li>
+        </ol>
+        <p><strong>Protection is not restored automatically.</strong></p>
+        <p>If <strong>Rename</strong> remains disabled, hover over the pencil icon to see the reason. Other restrictions include macOS guests, VM folders containing subfolders, and disconnected external disks.</p>
+        <p>The hostname changes to <code>lima-&lt;new-name&gt;</code> at the next startup. Update any scripts, Ansible configurations, or DNS entries that reference the old name.</p>
+        <p><strong>Sources for v0.24.2:</strong> <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/Sources/HanaLima/AppModel%2BRename.swift#L9-L45">Deletion protection and rename rules</a> · <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/docs/generated/ui-map.md#L1697-L1708">English GUI labels</a> · <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/docs/04-design.md#L50-L51">Design notes</a>.</p>
+      </div>
+    </div>
+  </div>
+  <p class="note">These are the full answers from Codex CLI. Each question was asked once on 2026-12-16. Besides the “What I want to do” line, the request included a paragraph that explained how to read the tag <code>v0.24.2</code> from a local clone when the network is unavailable, said that the app is displayed in English, and asked for an answer in English. Codex read the materials from the tag in the clone. The labels, the shortcut, and the limit in the answers were checked against the materials and source code at the tag. The answers were not scored. Other AI assistants may answer differently.</p>
+  <p class="note" style="margin-top:8px">The procedure in the second answer applies when deletion protection is the only condition that blocks renaming. Even with “Prevent Deletion” turned off, a macOS guest or a VM whose folder contains subfolders cannot be renamed. If the VM is already stopped, skip the step that stops it.</p>
+</section>
+
+<section id="trace">
+  <h2>Where does the answer come from?</h2>
+  <p class="lead">This section traces the first answer back to the materials at the tag <code>v0.24.2</code>. No single source provides the full answer, so the entry file explains which parts of the materials to read. The quotations below are excerpts of the lines that bear on the answer, and the highlighting was added on this page. HanaLima’s entry file and design notes are written in Japanese, so each of those quotations is followed by a translation made for this page.</p>
+  <ol class="trace">
+    <li>
+      <div class="what"><b>“Index by goal” in the entry file</b><span>ASSISTANTS.md</span></div>
+      <div>
+        <pre lang="ja">| 目的 | docs/04 の検索語 | 画面の型 |
+| コンソールでシェルを開く | <mark>コンソールのシェル</mark> | ConsoleTab、<mark>ShellTabStrip</mark> |</pre>
+        <p class="tr">Translation: the columns are “Goal,” “Search term in docs/04,” and “Screen type.” The row reads “Open a shell in the console,” “console shell,” and “ConsoleTab, ShellTabStrip.”</p>
+        <p>For this goal, the index gives a search term for the design notes and the corresponding headings in the name list.</p>
+      </div>
+    </li>
+    <li>
+      <div class="what"><b>Name list</b><span>docs/generated/ui-map.md</span></div>
+      <div>
+        <pre lang="ja">## ShellTabStrip（Sources/HanaLima/Views/ConsoleTab.swift:330）
+  - 357　ヘルプ　新しいシェルのタブ（⌘T） ／ <mark>New Shell Tab (⌘T)</mark>
+  - 361　文　タブは … つまでです ／ Up to <mark>…</mark> tabs</pre>
+        <p class="tr">Each of these lines gives the line number in the source code, the kind of element, and the Japanese and English labels, separated by “／”.</p>
+        <p>The name list shows which labels exist and where they are in the source code. The list shows “…” in place of the limit, so it does not say how many tabs are allowed.</p>
+      </div>
+    </li>
+    <li>
+      <div class="what"><b>Design notes</b><span>docs/04-design.md</span></div>
+      <div>
+        <pre lang="ja">コンソールのシェルは、VM ごとに <mark>8 つまで</mark>タブで開ける（…）。タブの帯はシェルのときだけ出し、「＋」か ⌘T で足す。</pre>
+        <p class="tr">Translation: Each VM can have up to 8 console shells open in tabs (…). The tab strip appears only for the shell, and “+” or ⌘T adds a tab.</p>
+        <p>The design notes give the limit of 8 and the condition that the tabs appear only while “Shell” is selected.</p>
+      </div>
+    </li>
+    <li>
+      <div class="what"><b>Source code</b><span>Sources/HanaLima/Views/ConsoleTab.swift</span></div>
+      <div>
+        <pre lang="ja">Button(action: add) { Image(systemName: "plus") }
+    .buttonStyle(.borderless)
+    .keyboardShortcut("t")
+    <mark>.disabled(!canAdd)</mark>
+    .help("新しいシェルのタブ（⌘T）")</pre>
+        <p>The source code shows that “+” can be used only when HanaLima considers the VM ready for SSH. Once there are 8 tabs, a message stating the limit appears in place of “+”.</p>
+      </div>
+    </li>
+  </ol>
+  <p class="note">The answer can use the English labels because the name list includes both the Japanese and the English labels. When the two are identical, the label appears only once. HanaLima’s entry file tells the AI assistant to write operations with the labels in the language of the user’s display, and to use the right side of “／” for the English display.</p>
+</section>
+
+<section id="without">
+  <h2>What can go wrong without an entry file?</h2>
+  <p class="lead">Publishing the materials is not enough. An AI that has not been told how to read them can make the four mistakes below. To make these mistakes less likely, the entry file explains how to read the materials and how to answer.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Possible mistake</th><th>What the entry file and materials provide</th><th>Item</th></tr></thead>
+      <tbody>
+        <tr><td>The AI reads the development branch and describes a feature that the user’s version does not have yet.</td><td>Explain where to check the user’s version and how to get the materials for that version.</td><td><span class="id">M2</span></td></tr>
+        <tr><td>The AI presents a rejected alternative from the design notes as an implemented feature.</td><td>Explain how to distinguish history and plans from implemented features. State which source takes precedence when the materials disagree.</td><td><span class="id">M4</span></td></tr>
+        <tr><td>The AI makes up plausible names for buttons and menus.</td><td>Publish materials for checking the actual names, and make them reachable from the user’s goal.</td><td><span class="id">M3, M4</span></td></tr>
+        <tr><td>When the feature asked about does not exist, the AI recommends a similar feature as if it were the same one.</td><td>Have the AI assistant distinguish between an unavailable operation, an answer it could not verify, and a recommendation of a different feature.</td><td><span class="id">M5</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="map">
+  <h2>What does ASSISTANTS.md point to? Who creates these materials, and when?</h2>
+  <p class="lead">The diagram shows the four main materials that the entry file of HanaLima 0.24.2 directs the AI assistant to read. The entry file and the materials can all be retrieved from a single release tag.</p>
+  <figure class="diagram">
+    <div class="scroll">
+      <svg viewBox="0 0 1080 416" role="img" aria-label="A diagram of how the materials of HanaLima 0.24.2 relate. The user’s AI assistant reads the entry file ASSISTANTS.md at the tag v0.24.2. The entry file points to four main materials, in this order: the name list, the design notes, the message list, and the source code. The author writes the entry file and the design notes. A script generates the name list and the message list from the source code.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="dg-ah"/></marker>
+          <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="dg-ah-m"/></marker>
+        </defs>
+
+        <rect class="dg-node" x="44" y="14" width="240" height="40" rx="8"/>
+        <text class="dg-t dg-b" x="164" y="39" text-anchor="middle">The user’s AI assistant</text>
+        <line class="dg-line" x1="164" y1="54" x2="164" y2="144" marker-end="url(#ah)"/>
+        <text class="dg-s" x="176" y="76">reads the entry file at the</text>
+        <text class="dg-s" x="176" y="92">URL in the request text</text>
+
+        <rect class="dg-tag" x="20" y="112" width="1040" height="288" rx="12"/>
+        <rect class="dg-tagbg" x="332" y="102" width="476" height="20"/>
+        <text class="dg-t dg-b" x="340" y="117">Release tag v0.24.2</text>
+        <text class="dg-s" x="476" y="117">entry file, materials, and source code come from one tag</text>
+        <rect class="dg-tagbg" x="150" y="106" width="28" height="12"/>
+        <line class="dg-line" x1="164" y1="100" x2="164" y2="124"/>
+
+        <rect class="dg-entry" x="36" y="146" width="256" height="236" rx="10"/>
+        <text class="dg-entryname" x="54" y="177">ASSISTANTS.md</text>
+        <rect class="dg-chip-hand" x="54" y="188" width="108" height="22" rx="11"/>
+        <text class="dg-ct-hand" x="108" y="203" text-anchor="middle">Author-written</text>
+        <text class="dg-w" x="54" y="226">when features or doc structure change</text>
+        <line class="dg-rule" x1="54" y1="238" x2="274" y2="238"/>
+        <text class="dg-t" x="54" y="262">1&#8195;Read to match the user’s version</text>
+        <text class="dg-t" x="54" y="287">2&#8195;Files to read</text>
+        <text class="dg-t" x="54" y="312">3&#8195;Easily confused terms</text>
+        <text class="dg-t" x="54" y="337">4&#8195;Index by goal</text>
+        <text class="dg-t" x="54" y="362">5&#8195;How to answer</text>
+
+        <text class="dg-s" x="316" y="138" text-anchor="middle">reading order</text>
+        <path class="dg-line" d="M292 264H316"/>
+        <path class="dg-line" d="M316 171V357"/>
+        <path class="dg-line" d="M316 171H338" marker-end="url(#ah)"/>
+        <path class="dg-line" d="M316 233H338" marker-end="url(#ah)"/>
+        <path class="dg-line" d="M316 295H338" marker-end="url(#ah)"/>
+        <path class="dg-line" d="M316 357H338" marker-end="url(#ah)"/>
+
+        <rect class="dg-row" x="340" y="146" width="470" height="50" rx="8"/>
+        <circle class="dg-num" cx="368" cy="171" r="11"/><text class="dg-numt" x="368" y="175" text-anchor="middle">1</text>
+        <text class="dg-name" x="390" y="168">Name list</text>
+        <text class="dg-file" x="390" y="185">docs/generated/ui-map.md</text>
+        <text class="dg-t" x="604" y="176">where to click</text>
+        <rect class="dg-chip-machine" x="830" y="151" width="116" height="22" rx="11"/>
+        <text class="dg-ct-machine" x="888" y="166" text-anchor="middle">Script-generated</text>
+        <text class="dg-w" x="888" y="186" text-anchor="middle">when the UI changes</text>
+
+        <rect class="dg-row" x="340" y="208" width="470" height="50" rx="8"/>
+        <circle class="dg-num" cx="368" cy="233" r="11"/><text class="dg-numt" x="368" y="237" text-anchor="middle">2</text>
+        <text class="dg-name" x="390" y="230">Design notes</text>
+        <text class="dg-file" x="390" y="247">docs/04-design.md</text>
+        <text class="dg-t" x="604" y="238">conditions and reasons for refusal</text>
+        <rect class="dg-chip-hand" x="830" y="213" width="116" height="22" rx="11"/>
+        <text class="dg-ct-hand" x="888" y="228" text-anchor="middle">Author-written</text>
+        <text class="dg-w" x="888" y="248" text-anchor="middle">with each feature change</text>
+
+        <rect class="dg-row" x="340" y="270" width="470" height="50" rx="8"/>
+        <circle class="dg-num" cx="368" cy="295" r="11"/><text class="dg-numt" x="368" y="299" text-anchor="middle">3</text>
+        <text class="dg-name" x="390" y="292">Message list</text>
+        <text class="dg-file" x="390" y="309">docs/generated/ui-messages.md</text>
+        <text class="dg-t" x="604" y="300">tracing a message to its cause</text>
+        <rect class="dg-chip-machine" x="830" y="275" width="116" height="22" rx="11"/>
+        <text class="dg-ct-machine" x="888" y="290" text-anchor="middle">Script-generated</text>
+        <text class="dg-w" x="888" y="310" text-anchor="middle">when the UI changes</text>
+
+        <rect class="dg-row" x="340" y="332" width="470" height="50" rx="8"/>
+        <circle class="dg-num" cx="368" cy="357" r="11"/><text class="dg-numt" x="368" y="361" text-anchor="middle">4</text>
+        <text class="dg-name" x="390" y="354">Source code</text>
+        <text class="dg-file" x="390" y="371">Sources/ and others</text>
+        <text class="dg-t" x="604" y="362">display and enabling conditions</text>
+        <rect class="dg-chip-product" x="830" y="337" width="116" height="22" rx="11"/>
+        <text class="dg-ct-product" x="888" y="352" text-anchor="middle">The product</text>
+        <text class="dg-w" x="888" y="372" text-anchor="middle">when features are built</text>
+
+        <path class="dg-line-m" d="M946 346H970V162H950" marker-end="url(#ahm)"/>
+        <path class="dg-line-m" d="M970 286H950" marker-end="url(#ahm)"/>
+        <text class="dg-s-m" x="980" y="204">Generated</text>
+        <text class="dg-s-m" x="980" y="220">from source</text>
+        <text class="dg-s-m" x="980" y="236">by a script</text>
+        <text class="dg-s" x="980" y="312">Checked for</text>
+        <text class="dg-s" x="980" y="328">staleness</text>
+        <text class="dg-s" x="980" y="344">at release</text>
+      </svg>
+    </div>
+    <figcaption>The arrows that leave the entry file to the right point to the materials it directs the AI assistant to read. The numbers follow the order given in the entry file. The AI assistant reads the materials needed to answer the question. The arrows at the far right show that the two lists are generated from the source code. The small text under each label says when that material is created or updated, and the text in each row says what the material lets the AI assistant check. Items 1–5 in the entry file box are the chapter titles of HanaLima’s entry file, translated for this page. The entry file also directs the AI assistant to the research and design records for individual features (<code>docs/NN-*.md</code>) when detailed reasons are needed.</figcaption>
+  </figure>
+  <ul class="legend">
+    <li class="hand"><b>Author-written materials</b>The entry file and the design notes. The author rewrites the design notes as part of the change that modifies a feature, and updates the entry file when features or the structure of the documents change.<span class="when">Only one file is written by hand solely to serve as the manual: the entry file.</span></li>
+    <li class="machine"><b>Script-generated materials</b>The name list and the message list. When the UI changes, the author regenerates both lists from the source code with a script.<span class="when">The release procedure compares them with the results of regenerating them, and the release stops if they are out of date.</span></li>
+    <li class="product"><b>The product itself</b>The source code. The author writes it when building features.<span class="when">It is the product itself, so it does not go out of date.</span></li>
+  </ul>
+  <ul class="plain">
+    <li>The entry file, <code>ASSISTANTS.md</code>, is the only file whose name and location the spec defines. The product’s author decides the names, number, and format of the other materials and the tools used to generate them.</li>
+    <li>Generating the name list automatically is not required. Kagitaba has no name list. To verify names and the order of operations, it uses the manual check procedures that a person follows in the app before each release.</li>
+    <li>A product with an existing manual can keep it and still conform.</li>
+  </ul>
+</section>
+
+<section id="spec">
+  <h2>What does the spec require?</h2>
+  <p class="lead">There are six required items. For each one, the published files and procedures make it possible to determine whether the product meets the requirement.</p>
+  <ul class="reqs">
+    <li><span class="id">M1</span><span>Publish the entry file as <code>ASSISTANTS.md</code> at the root of the repository, and state in its opening the version of the spec and who the file is for. In the README or on the product’s introduction page, give the URL of the entry file and explain how to ask for help.</span></li>
+    <li><span class="id">M2</span><span>Match the materials to the user’s version. If the availability or name of an operation depends on a component versioned independently of the main product, also explain how to check that component’s version.</span></li>
+    <li><span class="id">M3</span><span>Make it possible to find the relevant passage in the materials starting from the user’s goal.</span></li>
+    <li><span class="id">M4</span><span>Publish materials for verifying the actual names of operations, when the operations are available, and when they are refused.</span></li>
+    <li><span class="id">M5</span><span>Set out rules in the entry file for how the AI assistant answers.</span></li>
+    <li><span class="id">M6</span><span>Keep the published materials in sync with the product.</span></li>
+  </ul>
+  <div class="cols">
+    <div>
+      <h3>There are ten recommended items.</h3>
+      <p style="margin:0">They aim to reduce the work of maintaining the materials and the risk of confusion for the AI. An author can claim conformance even if the product does not meet them. For example, R1 lets users get the request text from within the product. R3 calls for generating the name list automatically from the source code. Under R4, the release stops automatically if generated materials are out of date. R10 applies to products that handle secrets: the entry file specifies what information the AI assistant is not to have users send, what it may ask for instead, and which operations it is not to perform.</p>
+    </div>
+    <div>
+      <h3>The spec does not require the following.</h3>
+      <ul>
+        <li>No dedicated file format, MCP server, or search database is needed.</li>
+        <li>Correct answers from the AI are not a requirement.</li>
+        <li>There is no third-party review. Authors declare conformance themselves and publish a record of what they checked.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>What has been checked, and what has not?</h2>
+  <p class="lead">The approach originated in HanaLima. On 2026-12-07, its author ran a single evaluation that compared answers to 12 questions across three groups and three conditions.</p>
+  <div class="cols" style="margin-top:0">
+    <div>
+      <h3>The evaluation shows two things.</h3>
+      <ul>
+        <li>Neither of the two groups that started from the entry file described a feature under development without saying that it was still under development. The group that started from the README made this mistake on two questions under each of the three conditions.</li>
+        <li>When the AI could not read the source code, the group given the name list wrote the actual labels most accurately once the answers were rescored to require those labels. When the AI could read the source code, the scores were the same with and without the list.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It does not show the following.</h3>
+      <ul>
+        <li>It does not show that this approach prevents fabrication. No group fabricated anything, so the evaluation did not measure prevention.</li>
+        <li>It does not show that answers are correct for each published version. The evaluation gave the AI a copy of the repository and told it that the user’s version was the same in-development version as the copy. Retrieving the materials from a tag URL was not tested.</li>
+        <li>It does not show that the approach is better than a manual written for people, or that it reduces the work of maintaining documents. The evaluation did not compare the approach with a manual written for people or measure the time spent maintaining documents.</li>
+        <li>It does not show that other products or other AIs would give the same result. The evaluation covered one product, with one kind of AI in the user’s role.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">The record of the evaluation is in <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/docs/23-ai-readable-manual.md">HanaLima’s docs/23</a> (in Japanese). What the evaluation does and does not show is in <a href="https://github.com/izawa/HanaLima/blob/v0.24.2/docs/25-ai-guide-spec.md">Chapter 9 of docs/25</a> (in Japanese). HanaLima 0.24.2 declares conformance to spec 1.0.</p>
+</section>
+
+<section id="adopt">
+  <h2>What do you need to do to adopt the approach for your own product?</h2>
+  <p class="lead">The spec covers products with public repositories, regardless of product type or operating system.</p>
+  <div class="adopt">
+    <ol>
+      <li>Read Chapter 2 of the spec (required items M1–M6).</li>
+      <li>Copy the template to the root of your product’s repository as <code>ASSISTANTS.md</code> and fill in the <code>&lt;…&gt;</code> placeholders.</li>
+      <li>In the README, give the URL of the entry file and explain what users give their AI assistant.</li>
+      <li>Copy the self-check table, follow the self-check procedure in Chapter 7 of the spec, and publish the results. Choose one routine operation and one operation that is unavailable because a condition is not met, and trace each from the entry file to the supporting evidence. If the product never refuses an operation because of a condition, choose a feature that the product does not have as the second example.</li>
+      <li>Write a declaration of conformance in the README. Refer to the spec with a URL pinned to a tag or commit. After publishing, confirm that the published entry file and materials can be retrieved, and add the result to the record.</li>
+    </ol>
+    <ul class="links">
+      <li><a href="https://github.com/izawa/assistants.md/blob/v1.1/SPEC.md"><b>The spec, version 1.1</b><span>The required items are in Chapter 2, and the self-check procedure is in Chapter 7.</span></a></li>
+      <li><a href="https://raw.githubusercontent.com/izawa/assistants.md/v1.1/templates/ASSISTANTS.md"><b>Entry file template</b><span>Copy it from the raw file. GitHub’s rendered view hides some of the &lt;…&gt; placeholders.</span></a></li>
+      <li><a href="https://raw.githubusercontent.com/izawa/assistants.md/v1.1/templates/self-check.md"><b>Self-check table</b><span>Copy it into your self-check record.</span></a></li>
+    </ul>
+  </div>
+  <ul class="products">
+    <li><b>HanaLima</b><span class="v">0.24.2 / spec 1.0</span>A macOS app for creating and running Lima virtual machines and networks in a GUI. It generates the name list automatically and checks in the release procedure that the list is up to date.<br><a href="https://github.com/izawa/HanaLima/blob/v0.24.2/ASSISTANTS.md">Read the entry file</a> (in Japanese)</li>
+    <li><b>Kagitaba</b><span class="v">0.8.6 / spec 1.1</span>A macOS app for vaults encrypted with age. Because it handles secrets, its entry file specifies what information users are not to give the AI assistant.<br><a href="https://github.com/izawa/Kagitaba/blob/v0.8.6/ASSISTANTS.md">Read the entry file</a> (in Japanese)</li>
+    <li><b>Rawgenzo</b><span class="v">0.4.2 / spec 1.1</span>A RAW photo developer for Apple silicon Macs. Its declaration covers the command-line tool <code>rawdev</code> as well as the GUI.<br><a href="https://github.com/Rawgenzo/Rawgenzo/blob/v0.4.2/ASSISTANTS.md">Read the entry file</a> (in Japanese)</li>
+  </ul>
+  <p class="note">As of 2026-12-16, these three products declare conformance. All three are by the same author. Rawgenzo is the only one whose declaration covers a CLI tool, and no declaration covers a library.</p>
+</section>
+
+<footer>
+  <p>This page introduces the ASSISTANTS.md spec, version 1.1. The requirements and how to determine whether a product meets them are as stated in the spec.</p>
+  <p>The Japanese documents are the originals. This page is a translation of <a href="index.ja.html">the Japanese page</a>.</p>
+  <p>The text of the spec is published under CC BY 4.0. The template and the self-check table are published under CC0 1.0.</p>
+</footer>
+
+</div>
+</body>
+</html>
