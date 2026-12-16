@@ -17,11 +17,11 @@ The user's version appears in <where to check the version>. If you don't know th
 
 1. <Materials for verifying names, such as the name list, the README, manual check procedures, or `--help`> (<path>) — Use these materials to determine the names and locations of operations.
 2. Design notes (<path>) — The design notes determine when operations are available, when they are refused, and what the product does not cover. Passages marked <wording used for the history of decisions, such as “rejected” or “considered”> describe how decisions were made. They do not describe features. <Explain whether a phrase such as “not covered” means the operation is unavailable or that there are no guarantees for that case.> <If the design notes include future plans, explain how to distinguish them from implemented features. For example, “Do not decide from the ‘Future plans’ section alone whether a feature exists.”>
-3. Source code — Read the source code when items 1 and 2 do not settle the question. <Main directories and what you can find in each>
+3. Source code — Read the source code when the materials above do not settle the question. <Main directories and what you can find in each>
 
 If materials disagree with one another or with the source code, give precedence to <what takes precedence, for example “the source code at the tag for the user's version”> and describe the discrepancy in your answer. <Explain how to answer if you cannot read what takes precedence. For example, “If you cannot read the source code, base your answer on the materials and say that you have not checked it against the source code. If the materials disagree and you cannot resolve the discrepancy, say that you could not verify the answer.”>
 
-<If you direct the assistant to read manual check procedures, tell it not to recommend the test setup steps to users.>
+<Adjust the number and roles of the materials to the product by adding or removing items. If one set of materials determines both names and conditions, say so. Decide the reading order and what takes precedence in a discrepancy separately. You can have the assistant read the source code last and still give it precedence. If you direct the assistant to read manual check procedures, tell it not to recommend the test setup steps to users.>
 
 ## Features that have not been implemented
 
@@ -33,9 +33,9 @@ If materials disagree with one another or with the source code, give precedence 
 
 ## Index by goal
 
-| Goal | Search term in the design notes | Heading or search term in the materials for verifying names |
+| Goal | Name | Materials |
 |---|---|---|
-| <I want to …> | <Search term> | <Heading or search term> |
+| <I want to …> | <Actual name of the operation> | <Path and a heading or search term> |
 
 ## How to answer
 
@@ -55,6 +55,8 @@ If materials disagree with one another or with the source code, give precedence 
 - Do not perform <operations the AI assistant is not to perform> in the user's environment.
 
 ## Materials
+
+<Add or remove links to fit the product. Delete the lines for materials the product does not have.>
 
 - [<Materials for verifying names>](<path>) — <What the materials list>
 - [Design notes](<path>) — <What the notes describe>

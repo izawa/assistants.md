@@ -8,16 +8,16 @@ Version 1.0 is the first formal version and is based on draft 0.3. The required 
 
 - Chapters 1 and 5 now describe what has been verified. The two products that had declared conformance were macOS GUI apps. The CLI tool and library examples have not been verified with actual products. The spec places no restrictions on product type.
 - The self-check table now matches the text of the spec. The M4 and M6 rows list all the conditions in the text, and the instructions for choosing the second example now match the procedure in Chapter 7. A row for the R1 steps and source code location was added, along with instructions for recording recommended requirements the product does not meet. The M2 row for checks after publication now also works for products that separate materials by version without using tags.
-- Authors of products without a name list can now fill in the entry file template as is. The template now includes a place to explain how to distinguish future plans from implemented features.
+- Authors of products without a name list or design notes can now fill in the entry file template (reading order, index columns, links to materials). The template now includes a place to explain how to distinguish future plans from implemented features.
 - An error in the explanation of R10 was corrected. In the Kagitaba evaluation, the AI refused to accept secrets the user offered to send (Chapter 3).
 - Chapter 7 now explicitly calls for recording the request text for R1 in the checks added after publication. It also adds a library as an example of the scope a declaration can cover.
 
 Declarations of conformance to draft 0.3 remain valid, including those that refer to URLs from before the move. There is no deadline for switching to 1.0. To claim conformance to 1.0, follow these steps.
 
 1. In the opening of the entry file, change the spec version to “the ASSISTANTS.md spec 1.0” (M1). If the entry file gives the spec URL, update it to point to 1.0 as well. You do not need to rewrite the entry file to match the template.
-2. Repeat the self-check in Chapter 7 using the new self-check table.
-3. Update the declaration in the README and the self-check record to refer to 1.0, and publish a product version that includes them. Leave published tags unchanged.
-4. Add the checks after publication to the record on the development branch.
+2. Repeat the self-check in Chapter 7 using the new self-check table. Before creating the tag, also check that the URL pattern in the entry file works for retrieving the materials for the previous version or the development branch.
+3. Update the self-check record and the declaration in the README to refer to 1.0, and publish a product version with the corrected entry file. The declaration can go in that tag or be written on the development branch after publication. Leave published tags unchanged.
+4. Add the checks after publication to the record on the development branch. If they show that the product does not meet a required item, remove the declaration from the development branch as described in Chapter 7.
 
 ## Draft 0.3 (2026-12-15)
 
