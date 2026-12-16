@@ -8,7 +8,8 @@ To add a product, open an issue or a pull request with the links below.
 
 | Product / 製品 | Spec / 仕様 | First version / 最初のバージョン | Scope / 対象の範囲 | Declaration / 宣言 | Self-check for that version / そのバージョンの自己確認の記録 |
 |---|---|---|---|---|---|
-| [HanaLima](https://github.com/izawa/HanaLima) (macOS app for Lima virtual machines) | 1.0 | 0.24.2 (2026-12-16) | GUI, Japanese and English | [README](https://github.com/izawa/HanaLima/blob/v0.24.2/README.md) | [docs/26](https://github.com/izawa/HanaLima/blob/71010e5/docs/26-assistants-self-check.md) |
+| [HanaLima](https://github.com/izawa/HanaLima) (macOS app for Lima virtual machines) | 1.0 | 0.24.2 (2026-12-16) | GUI, Japanese and English | [README](https://github.com/izawa/HanaLima/blob/v0.24.2/README.md) | [docs/26](https://github.com/izawa/HanaLima/blob/65cbecf/docs/26-assistants-self-check.md) |
+| [Kagitaba](https://github.com/izawa/Kagitaba) (password manager for macOS) | 1.0 | 0.8.5 (2026-12-16) | GUI, Japanese | [README](https://github.com/izawa/Kagitaba/blob/v0.8.5/README.md) | [docs/assistants-self-check.md](https://github.com/izawa/Kagitaba/blob/65802eb/docs/assistants-self-check.md) |
 | [HanaLima](https://github.com/izawa/HanaLima) (macOS app for Lima virtual machines) | Draft 0.3 | 0.24.1 (2026-12-15) | GUI, Japanese and English | [README](https://github.com/izawa/HanaLima/blob/v0.24.1/README.md) | [docs/26](https://github.com/izawa/HanaLima/blob/8e81a8bbbdc3f4e7e9fe4c92c1efa0d11d44e58b/docs/26-assistants-self-check.md) |
 | [Kagitaba](https://github.com/izawa/Kagitaba) (password manager for macOS) | Draft 0.3 | 0.8.3 (2026-12-15) | GUI, Japanese | [README](https://github.com/izawa/Kagitaba/blob/v0.8.3/README.md) | [docs/assistants-self-check.md](https://github.com/izawa/Kagitaba/blob/340804054ab275ddbf1389488f5a5808b20bb616/docs/assistants-self-check.md) |
 
