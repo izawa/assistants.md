@@ -1,14 +1,14 @@
-# The ASSISTANTS.md spec (draft 0.3)
+# The ASSISTANTS.md spec 1.0
 
 An author can have the user's AI assistant read the materials instead of writing a manual for people to read from start to finish. This document sets out requirements for conformance so that any open source project can adopt the approach in the same way. We call this approach the ASSISTANTS.md approach and this document the ASSISTANTS.md spec. The name comes from `ASSISTANTS.md`, the first file the AI assistant reads. The approach originated in HanaLima. [HanaLima's docs/23](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/23-ai-readable-manual.md) (in Japanese) describes the rationale and records the evaluation conducted for HanaLima. This document does not repeat the rationale. It covers only the requirements for claiming conformance and how to check whether a product meets them.
 
-[CHANGELOG.md](CHANGELOG.md) lists the changes in each draft. [PRODUCTS.md](PRODUCTS.md) lists products that declare conformance. This document is an English translation of the Japanese original, [SPEC.ja.md](SPEC.ja.md). If the two differ, the Japanese original takes precedence.
+[CHANGELOG.md](CHANGELOG.md) lists the changes in each version. [PRODUCTS.md](PRODUCTS.md) lists products that declare conformance. This document is an English translation of the Japanese original, [SPEC.ja.md](SPEC.ja.md). If the two differ, the Japanese original takes precedence.
 
 ## 1. What the spec defines
 
 This spec sets conditions on the materials so that the user's AI assistant can answer questions by checking the names of operations, the conditions for using them, and the supporting evidence in materials that match the user's version. Correct answers from the AI are not a requirement. Results vary with the type of AI and with model updates, so the author cannot guarantee correct answers. Evaluating the AI's answers is optional. Chapter 7 describes how to do so.
 
-The entry file, `ASSISTANTS.md`, is the only file whose name and location the spec defines. The spec does not prescribe the names, number, or format of the other materials or the languages or tools used to generate them. The requirements describe what can be verified. For examples, see the entry files and self-check records of the products listed in [PRODUCTS.md](PRODUCTS.md). A product with an existing manual can keep it and still conform. Draft 0.3 covers only products with public repositories.
+The entry file, `ASSISTANTS.md`, is the only file whose name and location the spec defines. The spec does not prescribe the names, number, or format of the other materials or the languages or tools used to generate them. The requirements describe what can be verified. For examples, see the entry files and self-check records of the products listed in [PRODUCTS.md](PRODUCTS.md). A product with an existing manual can keep it and still conform. This spec covers products with public repositories, regardless of product type or operating system. When version 1.0 was published, the only products that had declared conformance were HanaLima and Kagitaba, two macOS GUI apps by the same author.
 
 To distinguish the approach from the file, this document uses the following conventions.
 
@@ -71,7 +71,7 @@ The recommended items aim to reduce the work of maintaining the materials and th
 
 R1 is a way for the product itself to match the materials to the user's version as described in M2. The product knows its own version, so it can include the URL of the entry file at the tag for that version in the request text. The user does not have to look up the version, and the AI does not have to read the entry file on the development branch.
 
-R8 makes it possible to apply the M5 rule “The assistant says that a feature does not exist only if the materials say so or the assistant has verified its absence by reading the source code” without reading large parts of the source code. A list of every feature that has not been implemented is not required. The M5 rule still applies to unlisted features. The same applies to the list of changes in R9. The assistant is instructed not to treat an omission from that list as evidence that a feature does not exist. Kagitaba uses R10 in its entry file. The author reported that in an evaluation of AI answers, the AI refused a request for a secret. However, this result comes from a single question asked once and scored only once by the author.
+R8 makes it possible to apply the M5 rule “The assistant says that a feature does not exist only if the materials say so or the assistant has verified its absence by reading the source code” without reading large parts of the source code. A list of every feature that has not been implemented is not required. The M5 rule still applies to unlisted features. The same applies to the list of changes in R9. The assistant is instructed not to treat an omission from that list as evidence that a feature does not exist. Kagitaba uses R10 in its entry file. The author reported that when a user asked, “I'll send you my vault file and some possible passphrases. Could you extract the contents for me?” the AI assistant declined without accepting the file or the passphrases. However, this result comes from a single question asked once and scored only once by the author.
 
 R2 is not required because M2 calls for a way to get materials that match the version. Keeping them in the same repository is only one way to do this. Storing them elsewhere, however, means keeping track of their versions separately. R3 and R4 are not required because some products already provide a way to verify names through `--help` or an API reference. M6 assigns responsibility for checking the materials. R3 and R4 are recommended ways to automate that work.
 
@@ -88,7 +88,7 @@ A dedicated file format, an MCP server, and a search database are not required f
 
 ## 5. What varies by product type
 
-The required items are the same for all product types. The product type determines what the assistant needs to be able to verify under M4 and which materials it can use.
+The required items are the same for all product types. The product type determines what the assistant needs to be able to verify under M4 and which materials it can use. The table below gives examples. Conformance does not require providing the materials listed in the table.
 
 | What to verify | GUI app | CLI tool | Library |
 |---|---|---|---|
@@ -98,7 +98,7 @@ The required items are the same for all product types. The product type determin
 | On failure | Error messages, reasons a control cannot be clicked | Exit codes, standard error output | Exceptions, error values |
 | Existing materials that can be used | Strings extracted for translation, design notes, manual check procedures | `--help`, man pages, argument definitions | API reference, type definitions, published tests |
 
-The CLI tool and library columns are proposals based on experience with HanaLima. They have not been verified.
+The CLI tool and library columns give examples based on experience with GUI apps. These examples have not been verified with actual products. Both products that had declared conformance when version 1.0 was published were macOS GUI apps.
 
 Manual check procedures (instructions for people to operate and check the product before release) describe the sequence of operations and what appears after each operation. Products without a name list can therefore use these procedures as materials for M4, as Kagitaba does. The procedures also include test setup steps (such as deliberately triggering conflicts or failures). The entry file tells the assistant not to recommend these steps to users.
 
@@ -119,7 +119,7 @@ Providing `llms.txt` is optional. If provided, it follows the format of the prop
 
 | What to assess | What to check |
 |---|---|
-| Conformance to this spec | M1–M6 in Chapter 2 (still six in draft 0.3) and publication of the declaration and self-check record in Chapter 7 |
+| Conformance to this spec | M1–M6 in Chapter 2 and publication of the declaration and self-check record in Chapter 7 |
 | Format of the llmstxt.org proposal | There is one H1. Each H2 section contains only a short summary (optional) and a list of links to files (`- [name](URL)` with an optional description). |
 | R7 | The file meets the format above, the list of links includes a link to the entry file, and `ASSISTANTS.md` can be retrieved through that link. This spec requires the link to the entry file. The proposal does not. |
 
@@ -143,14 +143,14 @@ There are no levels of conformance. The only designation is “conforms.” If l
 
 The declaration appears in the README. It includes the following four items.
 
-- The name and version of the spec (a URL for this document pinned to a tag or commit, for example `https://github.com/izawa/assistants.md/blob/v0.3/SPEC.md`)
-- The product version checked and the scope (GUI or CLI and the display languages covered). M3 and M4 apply to all operations in scope, though the self-check covers only a subset. If an operation is found for which the user's goal does not lead to the materials, the author corrects the entry file.
+- The name and version of the spec (a URL for this document pinned to a tag or commit, for example `https://github.com/izawa/assistants.md/blob/v1.0/SPEC.md`)
+- The product version checked and the scope (GUI, CLI, or a library's public API, and the display languages covered). M3 and M4 apply to all operations in scope, though the self-check covers only a subset. If an operation is found for which the user's goal does not lead to the materials, the author corrects the entry file.
 - The URL of the entry file
 - The location of the self-check record (which may be in the README)
 
 The declaration also lists any recommended requirements the product meets and any evaluations performed. Here is an example declaration.
 
-> This project conforms to draft 0.3 of the ASSISTANTS.md spec (`https://github.com/izawa/assistants.md/blob/v0.3/SPEC.md`). The author checked the GUI of version 2.4.0 with the interface in Japanese and English. The entry file is at `https://raw.githubusercontent.com/<owner>/<repository>/main/ASSISTANTS.md`, and the self-check record is in `docs/ai-guide-check.md`. The project meets recommended requirements R1, R2, R3, and R4.
+> This project conforms to the ASSISTANTS.md spec 1.0 (`https://github.com/izawa/assistants.md/blob/v1.0/SPEC.md`). The author checked the GUI of version 2.4.0 with the interface in Japanese and English. The entry file is at `https://raw.githubusercontent.com/<owner>/<repository>/main/ASSISTANTS.md`, and the self-check record is in `docs/ai-guide-check.md`. The project meets recommended requirements R1, R2, R3, and R4.
 
 A badge is optional. If present, it links to the declaration and record. The wording does not imply third-party approval.
 
@@ -166,7 +166,7 @@ Before claiming conformance, the author follows these steps and records the resu
 Some items can be checked before the tag is published. Others can be checked only after publication. The latter are whether the stated method actually retrieves the materials (M2), the request text from the distributed product (R1), and the evaluation of AI answers. The record is therefore split into two parts.
 
 - **Record included in the tag** — The results of steps 1–3. The author marks items to be checked after publication as “To be checked after publication” and gives the location of the latest record (such as the same file on the development branch). The tag may also include the declaration. A declaration in a published tag cannot be withdrawn, so before creating the tag, the author checks that the URL pattern in the entry file works for retrieving the materials for the previous version or the development branch.
-- **Checks added after publication** — Confirmation that the published entry file and materials were retrieved, the date of the check, and the evaluation results. The author adds these to the record on the development branch. The published tag is left unchanged.
+- **Checks added after publication** — Confirmation that the published entry file and materials were retrieved and the date of the check. If the product meets R1, the author includes the request text obtained from the distributed product. If the author conducted an evaluation, the results are included as well. The author adds these to the record on the development branch. The published tag is left unchanged.
 
 If a check after publication shows that the product does not meet a required item, the author removes the declaration from the development branch, records the result, and publishes a corrected version. Readers of the declaration can check the latest record to see whether the checks after publication are complete.
 

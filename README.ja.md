@@ -10,9 +10,9 @@
 - 入口のひな型: [templates/ASSISTANTS.ja.md](templates/ASSISTANTS.ja.md)
 - 自己確認の確認表: [templates/self-check.ja.md](templates/self-check.ja.md)
 - 準拠を宣言した製品: [PRODUCTS.md](PRODUCTS.md)
-- 草案ごとに変えた点: [CHANGELOG.ja.md](CHANGELOG.ja.md)
+- バージョンごとに変えた点: [CHANGELOG.ja.md](CHANGELOG.ja.md)
 
-いまのバージョンは草案 0.3 です。
+いまのバージョンは 1.0 です。
 
 ## 自分の製品で採る手順
 
@@ -20,7 +20,7 @@
 2. [templates/ASSISTANTS.ja.md](templates/ASSISTANTS.ja.md) を、製品のリポジトリの直下に `ASSISTANTS.md` として写し、`<…>` を埋めます。
 3. README に、入口の URL と、利用者が AI アシスタントに渡すものを書きます。
 4. [templates/self-check.ja.md](templates/self-check.ja.md) を写し、仕様の 7 章の手順で確かめて、結果を公開します。
-5. README に準拠の宣言を書きます。仕様は、タグに固定した URL で指します。草案 0.3 の URL は `https://github.com/izawa/assistants.md/blob/v0.3/SPEC.ja.md` です。
+5. README に準拠の宣言を書きます。仕様は、タグに固定した URL で指します。1.0 の URL は `https://github.com/izawa/assistants.md/blob/v1.0/SPEC.ja.md` です。
 
 ひな型と確認表は、Raw の表示から写してください。GitHub の整形した表示では、`<…>` の一部が消えます。
 
@@ -28,9 +28,11 @@
 
 ## バージョンとタグ
 
-- 草案は 0.3、0.4 のように進み、正式なバージョンは 1.0 から始まります。タグは `v0.3`、`v1.0` の形で、公開したタグは付け替えません。
-- 要件、ひな型、確認表は、新しいバージョンでだけ変えます。公開したバージョンで直すのは、誤字と、事実の記述だけです。
-- 草案 0.3 は、このリポジトリに移す前、HanaLima のリポジトリで公開していました。以前の URL は [CHANGELOG.ja.md](CHANGELOG.ja.md) にあります。以前の URL を指す宣言は、そのまま有効です。
+- タグは `v1.0` の形で、公開したタグは付け替えません。1.0 より前は草案（0.1〜0.3）でした。
+- 以前のバージョンに準拠した製品が、新しい作業をしなければ準拠を保てない変更では、1.0 から 2.0 のように、最初の数を上げます。
+- それ以外の変更では、1.0 から 1.1 のように、2 番目の数を上げます。推奨の要件を足す、説明を補う、ひな型と確認表を直す変更が、これに当たります。
+- 誤字と事実の誤りは `main` で直し、変更履歴に書いて、次のバージョンに入れます。
+- 以前のバージョンや草案への準拠の宣言は、そのまま有効です。草案 0.3 は、このリポジトリに移す前、HanaLima のリポジトリで公開していました。以前の URL は [CHANGELOG.ja.md](CHANGELOG.ja.md) にあります。
 
 ## 言語
 

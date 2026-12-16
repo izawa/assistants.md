@@ -10,9 +10,9 @@ This repository publishes the ASSISTANTS.md spec, which sets out the requirement
 - [templates/ASSISTANTS.md](templates/ASSISTANTS.md) is the entry file template.
 - [templates/self-check.md](templates/self-check.md) is the self-check table.
 - [PRODUCTS.md](PRODUCTS.md) lists products that declare conformance.
-- [CHANGELOG.md](CHANGELOG.md) lists the changes in each draft.
+- [CHANGELOG.md](CHANGELOG.md) lists the changes in each version.
 
-The current version is draft 0.3.
+The current version is 1.0.
 
 ## How to adopt the approach for your product
 
@@ -20,7 +20,7 @@ The current version is draft 0.3.
 2. Copy [templates/ASSISTANTS.md](templates/ASSISTANTS.md) to the root of your product's repository as `ASSISTANTS.md` and fill in the `<…>` placeholders.
 3. In the README, give the URL of the entry file and explain what users give their AI assistant.
 4. Copy [templates/self-check.md](templates/self-check.md), follow the self-check procedure in Chapter 7 of the spec, and publish the results.
-5. Write a declaration of conformance in the README. You refer to the spec with a URL pinned to a tag. The URL for draft 0.3 is `https://github.com/izawa/assistants.md/blob/v0.3/SPEC.md`.
+5. Write a declaration of conformance in the README. You refer to the spec with a URL pinned to a tag. The URL for 1.0 is `https://github.com/izawa/assistants.md/blob/v1.0/SPEC.md`.
 
 Copy the templates from the raw files. GitHub's rendered view hides some of the `<…>` placeholders.
 
@@ -28,9 +28,11 @@ Authors declare conformance themselves. Neither the maintainers of this reposito
 
 ## Versions and tags
 
-- Drafts are numbered 0.3, 0.4, and so on. Formal versions start at 1.0. Tags take the form `v0.3` or `v1.0`. Published tags are never moved.
-- The requirements, template, and self-check table change only in new versions. Corrections to published versions are limited to typos and statements of fact.
-- Before the move to this repository, draft 0.3 was published in the HanaLima repository. [CHANGELOG.md](CHANGELOG.md) lists the previous URLs. Declarations that refer to those URLs remain valid.
+- Tags take the form `v1.0`. Published tags are never moved. Versions before 1.0 were drafts (0.1–0.3).
+- The first number increases (for example, from 1.0 to 2.0) if products that conformed to the previous version would require additional work to maintain conformance.
+- For all other changes, the second number increases (for example, from 1.0 to 1.1). These changes include adding recommended requirements, expanding explanations, and revising the template and self-check table.
+- Typos and factual errors are corrected on `main`. The corrections are recorded in the changelog and included in the next version.
+- Declarations of conformance to earlier versions or drafts remain valid. Before the move to this repository, draft 0.3 was published in the HanaLima repository. [CHANGELOG.md](CHANGELOG.md) lists the previous URLs.
 
 ## Languages
 
