@@ -16,8 +16,8 @@ Declarations of conformance to draft 0.3 remain valid, including those that refe
 
 1. In the opening of the entry file, change the spec version to “the ASSISTANTS.md spec 1.0” (M1). If the entry file gives the spec URL, update it to point to 1.0 as well. You do not need to rewrite the entry file to match the template.
 2. Repeat the self-check in Chapter 7 using the new self-check table. Before creating the tag, also check that the URL pattern in the entry file works for retrieving the materials for the previous version or the development branch.
-3. Update the self-check record and the declaration in the README to refer to 1.0, and publish a product version with the corrected entry file. The declaration can go in that tag or be written on the development branch after publication. Leave published tags unchanged.
-4. Add the checks after publication to the record on the development branch. If they show that the product does not meet a required item, remove the declaration from the development branch as described in Chapter 7.
+3. Update the self-check record and the declaration in the README to refer to 1.0, and publish a product version with the corrected entry file. The record goes in that tag as described in Chapter 7. The declaration can go in that tag or be written on the development branch after publication. Leave published tags unchanged.
+4. Add the checks after publication to the record on the development branch. If they show that the product does not meet a required item, remove the declaration from the development branch and publish a corrected version as described in Chapter 7.
 
 ## Draft 0.3 (2026-12-15)
 

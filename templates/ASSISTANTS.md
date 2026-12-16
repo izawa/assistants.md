@@ -8,9 +8,9 @@ The user's version appears in <where to check the version>. If you don't know th
 
 - <Version range> — Read the files below from the tag `v<version>`. The URL is `https://raw.githubusercontent.com/<owner>/<repository>/v<version>/<path>`.
 - <Older versions without this guide> — <what to read instead>
-- <For each independently versioned component, if any, give its name, how to check its version, and how to get its materials. If you read a component's materials from the tag for its own version, write “Read the materials for <component> from the tag for the version of <component> instead of the main product's tag.” Include any conditions under which the component and the main product do not work together even when the versions match.>
+- <For each independently versioned component that affects the operations in scope, if any, give its name, how to check its version, and the corresponding version or how to get its materials. If you read a component's materials from the tag for its own version, write “Read the materials for <component> from the tag for the version of <component> instead of the main product's tag.” Include any conditions under which the component and the main product do not work together even when the versions match.>
 - Changes by version are available at <where to find the release notes or changelog and how to get them>. Use them to check which version introduced a feature. An omission from this list is not evidence that a feature does not exist.
-- The development branch includes unreleased features. Features absent from the tag for the user's version are unavailable in that version.
+- The development branch may include unreleased features. Features absent from the tag for the user's version are unavailable in that version.
 - If you read this file on the development branch and the tag for the user's version contains this file, reread it at that tag before following the links under “Materials” below.
 
 ## Reading order
@@ -35,7 +35,7 @@ If materials disagree with one another or with the source code, give precedence 
 
 | Goal | Name | Materials |
 |---|---|---|
-| <I want to …> | <Actual name of the operation> | <Path and a heading or search term> |
+| <I want to …> | <Actual name of the operation> | <A path, heading, or search term> |
 
 ## How to answer
 
