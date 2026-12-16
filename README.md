@@ -6,6 +6,8 @@ Instead of writing a manual for people to read from start to finish, a product a
 
 This repository publishes the ASSISTANTS.md spec, which sets out the requirements a product meets when it adopts this approach. The spec sets conditions on the materials. It does not require the AI to answer correctly.
 
+For an introduction with a worked example from HanaLima and a diagram of the materials, see [the introduction page](https://izawa.github.io/assistants.md/).
+
 - [SPEC.md](SPEC.md) contains the English translation of the spec.
 - [templates/ASSISTANTS.md](templates/ASSISTANTS.md) is the entry file template.
 - [templates/self-check.md](templates/self-check.md) is the self-check table.

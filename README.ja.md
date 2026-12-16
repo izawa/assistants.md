@@ -6,6 +6,8 @@
 
 このリポジトリは、製品がこの方式を採るときに満たす要件を定めた「ASSISTANTS.md 仕様」を公開しています。仕様が定めるのは資料の側の条件で、AI が正しく答えることは要件にしていません。
 
+HanaLima の実例と、資料の関係を示す図は、[紹介ページ](https://izawa.github.io/assistants.md/index.ja.html)にあります。
+
 - 仕様の本文: [SPEC.ja.md](SPEC.ja.md)（英語の翻訳は [SPEC.md](SPEC.md)）
 - 入口のひな型: [templates/ASSISTANTS.ja.md](templates/ASSISTANTS.ja.md)
 - 自己確認の確認表: [templates/self-check.ja.md](templates/self-check.ja.md)
