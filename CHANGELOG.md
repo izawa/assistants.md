@@ -2,7 +2,7 @@
 
 [日本語](CHANGELOG.ja.md)
 
-## 1.1 (unreleased)
+## 1.1 (2026-12-16)
 
 The required items (M1–M6), the recommended items (R1–R10), and the criteria for determining whether a product meets them are unchanged. Based on reports from the author of the three products that had declared conformance to 1.0 (HanaLima, Kagitaba, and Rawgenzo), the explanations, the procedure in Chapter 7, the template, and the self-check table were revised. The explanations added outside the tables in Chapters 2 and 3 and the wording of the template are not part of the criteria. The following changes were made.
 
