@@ -12,7 +12,7 @@ This repository publishes the ASSISTANTS.md spec, which sets out the requirement
 - [PRODUCTS.md](PRODUCTS.md) lists products that declare conformance.
 - [CHANGELOG.md](CHANGELOG.md) lists the changes in each version.
 
-The current version is 1.0.
+The current version is 1.1.
 
 ## How to adopt the approach for your product
 
@@ -20,7 +20,7 @@ The current version is 1.0.
 2. Copy [templates/ASSISTANTS.md](templates/ASSISTANTS.md) to the root of your product's repository as `ASSISTANTS.md` and fill in the `<…>` placeholders.
 3. In the README, give the URL of the entry file and explain what users give their AI assistant.
 4. Copy [templates/self-check.md](templates/self-check.md), follow the self-check procedure in Chapter 7 of the spec, and publish the results.
-5. Write a declaration of conformance in the README. Refer to the spec with a URL pinned to a tag or commit. The tag URL for 1.0 is `https://github.com/izawa/assistants.md/blob/v1.0/SPEC.md`.
+5. Write a declaration of conformance in the README. Refer to the spec with a URL pinned to a tag or commit. The tag URL for 1.1 is `https://github.com/izawa/assistants.md/blob/v1.1/SPEC.md`.
 
 Copy the templates from the raw files. GitHub's rendered view hides some of the `<…>` placeholders.
 
@@ -40,7 +40,7 @@ The Japanese documents are the originals. The English documents are translations
 
 ## Background and evaluation
 
-The approach originated in [HanaLima](https://github.com/izawa/HanaLima), a macOS app. [HanaLima's docs/23](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/23-ai-readable-manual.md) (in Japanese) describes the rationale and records the evaluation of AI answers. [Chapter 9 of HanaLima's docs/25](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/25-ai-guide-spec.md) (in Japanese) summarizes what the evaluation does and does not show. Only HanaLima has run an evaluation that compares groups, and the approach has not been checked with CLI tools or libraries.
+The approach originated in [HanaLima](https://github.com/izawa/HanaLima), a macOS app. [HanaLima's docs/23](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/23-ai-readable-manual.md) (in Japanese) describes the rationale and records the evaluation of AI answers. [Chapter 9 of HanaLima's docs/25](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/25-ai-guide-spec.md) (in Japanese) summarizes what the evaluation does and does not show. Only HanaLima has run an evaluation that compares groups, and no such evaluation has been run for CLI tools or libraries.
 
 ## Feedback and changes
 

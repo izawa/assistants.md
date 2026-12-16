@@ -2,6 +2,29 @@
 
 [日本語](CHANGELOG.ja.md)
 
+## 1.1 (unreleased)
+
+The required items (M1–M6), the recommended items (R1–R10), and the criteria for determining whether a product meets them are unchanged. Based on reports from the author of the three products that had declared conformance to 1.0 (HanaLima, Kagitaba, and Rawgenzo), the explanations, the procedure in Chapter 7, the template, and the self-check table were revised. The explanations added outside the tables in Chapters 2 and 3 and the wording of the template are not part of the criteria. The following changes were made.
+
+- Rereading the entry file now applies only to users of a distributed version. A product the user built from source may display the number of the previously distributed version, and reading that tag misses features added later (Chapter 6, template).
+- Chapter 3 now describes checking the request text (R1) against the entry file's reading instructions and checking the request text with unit tests.
+- The examples of components under M2 now include the browser an extension runs in and other software called only for particular operations. Software that has no version condition, where only its presence matters, is described under the conditions for use in M4 (Chapter 2, template).
+- An example of a CLI tool that does not display its version was added (Chapter 2, template). A product has now declared conformance with a CLI tool in scope, so the description of what has been verified was revised (Chapters 1 and 5).
+- Chapter 3 now covers how to search for message text (R5), deciding whether R10 applies from what is recorded, and how R2 relates to component tags.
+- Chapter 7 and the self-check table now cover checking R9 after publication. They now state that a component's materials are retrieved for the component version being distributed at the time of the check. Chapter 7 also describes what to write when a declaration includes recommended requirements to be checked after publication.
+- Chapter 7 now states that comparing the name list with the index shows only whether an operation in the list is missing from the index. It also calls for checking the conditions for operations that call other software.
+- In the template, “features absent from the tag are unavailable” now applies only to features of the main product in a distributed version. A place to list materials that are not used as evidence for operations was added, and the example of what takes precedence in a discrepancy was revised.
+- The M5 row of the self-check table now spells out the three distinctions, and the M2 row now includes the retrieval check before the tag is created.
+
+Declarations of conformance to 1.0 remain valid. There is no deadline for switching to 1.1. A product that conforms to 1.0 can switch to 1.1 without correcting its entry file or materials, apart from the spec version in the opening of the entry file. To claim conformance to 1.1, follow these steps.
+
+1. In the opening of the entry file, change the spec version to “the ASSISTANTS.md spec 1.1” (M1). If the entry file gives the spec URL, update it to point to 1.1 as well. You do not need to rewrite the entry file to match the template.
+2. Repeat the self-check in Chapter 7 using the new self-check table.
+3. Update the self-check record and the declaration in the README to refer to 1.1, and publish a product version with the corrected entry file. The record goes in that tag as described in Chapter 7. The declaration can go in that tag or be written on the development branch after publication. Leave published tags unchanged.
+4. Add the checks after publication to the record on the development branch.
+
+If the entry file explains how to read materials for users who built the product themselves, we recommend adding, when you switch, that the instruction to reread does not apply to those users. This is not a condition for conformance.
+
 ## 1.0 (2026-12-16)
 
 Version 1.0 is the first formal version and is based on draft 0.3. The required items (M1–M6), the recommended items (R1–R10), the criteria for determining whether a product meets them, and the self-check procedure in Chapter 7 are unchanged. The following changes were made.

@@ -12,7 +12,7 @@
 - 準拠を宣言した製品: [PRODUCTS.md](PRODUCTS.md)
 - バージョンごとに変えた点: [CHANGELOG.ja.md](CHANGELOG.ja.md)
 
-いまのバージョンは 1.0 です。
+いまのバージョンは 1.1 です。
 
 ## 自分の製品で採る手順
 
@@ -20,7 +20,7 @@
 2. [templates/ASSISTANTS.ja.md](templates/ASSISTANTS.ja.md) を、製品のリポジトリの直下に `ASSISTANTS.md` として写し、`<…>` を埋めます。
 3. README に、入口の URL と、利用者が AI アシスタントに渡すものを書きます。
 4. [templates/self-check.ja.md](templates/self-check.ja.md) を写し、仕様の 7 章の手順で確かめて、結果を公開します。
-5. README に準拠の宣言を書きます。仕様は、タグかコミットに固定した URL で指します。1.0 のタグの URL は `https://github.com/izawa/assistants.md/blob/v1.0/SPEC.ja.md` です。
+5. README に準拠の宣言を書きます。仕様は、タグかコミットに固定した URL で指します。1.1 のタグの URL は `https://github.com/izawa/assistants.md/blob/v1.1/SPEC.ja.md` です。
 
 ひな型と確認表は、Raw の表示から写してください。GitHub の整形した表示では、`<…>` の一部が消えます。
 
@@ -40,7 +40,7 @@
 
 ## 背景と評価
 
-方式は、macOS アプリの [HanaLima](https://github.com/izawa/HanaLima) で始まりました。考え方と、AI に答えさせた評価の記録は、[HanaLima の docs/23](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/23-ai-readable-manual.md) にあります。評価から言えることと言えないことは、[HanaLima の docs/25 の 9 章](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/25-ai-guide-spec.md)にまとめてあります。群を分けて比べる評価をしたのは HanaLima だけで、CLI ツールとライブラリでは確かめていません。
+方式は、macOS アプリの [HanaLima](https://github.com/izawa/HanaLima) で始まりました。考え方と、AI に答えさせた評価の記録は、[HanaLima の docs/23](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/23-ai-readable-manual.md) にあります。評価から言えることと言えないことは、[HanaLima の docs/25 の 9 章](https://github.com/izawa/HanaLima/blob/v0.24.1/docs/25-ai-guide-spec.md)にまとめてあります。群を分けて比べる評価をしたのは HanaLima だけで、CLI ツールとライブラリでは評価していません。
 
 ## 意見と変更
 
