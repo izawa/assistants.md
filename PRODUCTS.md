@@ -8,6 +8,7 @@ To add a product, open an issue or a pull request with the links below.
 
 | Product / 製品 | Spec / 仕様 | First version / 最初のバージョン | Scope / 対象の範囲 | Declaration / 宣言 | Self-check for that version / そのバージョンの自己確認の記録 |
 |---|---|---|---|---|---|
+| [HanaLima](https://github.com/izawa/HanaLima) (macOS app for Lima virtual machines) | 1.1 | 0.25.0 (2026-12-17) | GUI, Japanese and English | [README](https://github.com/izawa/HanaLima/blob/v0.25.0/README.md) | [docs/26](https://github.com/izawa/HanaLima/blob/d6051a7/docs/26-assistants-self-check.md) |
 | [Kagitaba](https://github.com/izawa/Kagitaba) (password manager for macOS) | 1.1 | 0.8.6 (2026-12-16) | GUI, Japanese | [README](https://github.com/izawa/Kagitaba/blob/v0.8.6/README.md) | [docs/assistants-self-check.md](https://github.com/izawa/Kagitaba/blob/0d3be6c/docs/assistants-self-check.md) |
 | [Rawgenzo](https://github.com/Rawgenzo/Rawgenzo) (RAW photo developer for macOS) | 1.1 | 0.4.2 (2026-12-16) | GUI, Japanese; command-line tool `rawdev` | [README](https://github.com/Rawgenzo/Rawgenzo/blob/v0.4.2/README.md) | [docs/assistants-self-check.md](https://github.com/Rawgenzo/Rawgenzo/blob/531e144/docs/assistants-self-check.md) |
 | [HanaLima](https://github.com/izawa/HanaLima) (macOS app for Lima virtual machines) | 1.0 | 0.24.2 (2026-12-16) | GUI, Japanese and English | [README](https://github.com/izawa/HanaLima/blob/v0.24.2/README.md) | [docs/26](https://github.com/izawa/HanaLima/blob/65cbecf/docs/26-assistants-self-check.md) |
